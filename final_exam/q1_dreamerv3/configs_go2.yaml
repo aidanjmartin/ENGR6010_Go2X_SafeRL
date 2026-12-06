@@ -1,0 +1,41 @@
+# DreamerV3 settings for Go2 X navigation, applied on top of dreamerv3-torch's `defaults` block (configs.yaml at the
+# pinned commit). Only the keys listed here change. Every value below was chosen for this task; the comment says why.
+
+go2_nav:
+  task: go2_nav
+  steps: 4e5               # environment steps (20 Hz control, so about 5.6 h of simulated walking)
+  action_repeat: 1         # the policy acts at every 0.05 s control step
+  envs: 1                  # one environment, so train_ratio below maps directly onto env steps
+  time_limit: 800          # 40 s, the Phase 1 episode limit (Go2NavEnv also truncates there)
+  prefill: 5000            # random-action warm-up before any learning (the exam's 5,000-step prefill)
+  train_ratio: 512         # replayed steps per env step; with batch 16 x 64 = 1,024 that is one update every 2 env steps
+  batch_size: 16
+  batch_length: 64         # 64-step training sequences
+  imag_horizon: 15         # actor-critic imagination horizon H
+  discount: 0.99           # an 800-step episode; 0.997 (the default) weights rewards about 300 steps ahead, 0.99 about 100
+  eval_every: 2e4
+  eval_episode_num: 20
+  log_every: 2e3
+  video_pred_log: False    # vector observations only; no images to predict
+  compile: False           # torch.compile gains little for these small MLPs and adds start-up time
+  # Vector inputs only: every observation key goes through the MLP encoder and decoder (symlog inputs, symlog MSE).
+  encoder: {mlp_keys: 'lidar|goal|proprio', cnn_keys: '$^', mlp_layers: 3, mlp_units: 512}
+  decoder: {mlp_keys: 'lidar|goal|proprio', cnn_keys: '$^', mlp_layers: 3, mlp_units: 512}
+  # World model: 512-unit GRU (deterministic h_t) and 32 categorical variables x 32 classes (stochastic z_t).
+  dyn_hidden: 512
+  dyn_deter: 512
+  dyn_stoch: 32
+  dyn_discrete: 32
+  units: 512
+
+# A few-minute CPU run that exercises every code path (prefill, world-model and actor-critic updates, evaluation).
+go2_smoke:
+  steps: 1500
+  prefill: 300
+  eval_every: 1000
+  eval_episode_num: 2
+  log_every: 200
+  batch_size: 4
+  batch_length: 16
+  train_ratio: 64
+  device: cpu

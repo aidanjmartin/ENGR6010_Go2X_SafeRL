@@ -1,0 +1,36 @@
+{"method": "vla", "floor": 2, "room": "207", "seed": 92000, "success": true, "gap_m": 0.27, "sim_s": 9.9, "steps": 6, "stopped": true, "dog_contacts": 0, "wall_s": 1.5}
+{"method": "expert", "floor": 2, "room": "207", "seed": 92000, "success": true, "gap_m": 0.27, "sim_s": 9.9, "steps": 6, "stopped": true, "dog_contacts": 0, "wall_s": 0.1}
+{"method": "search", "floor": 2, "room": "207", "seed": 92000, "success": true, "gap_m": 0.1, "sim_s": 7.2, "steps": 0, "stopped": false, "dog_contacts": 0, "wall_s": 0.1, "pinned": true}
+{"method": "vla", "floor": 2, "room": "207", "seed": 92001, "success": true, "gap_m": 0.11, "sim_s": 10.7, "steps": 6, "stopped": true, "dog_contacts": 0, "wall_s": 1.3}
+{"method": "expert", "floor": 2, "room": "207", "seed": 92001, "success": true, "gap_m": 0.1, "sim_s": 9.7, "steps": 5, "stopped": true, "dog_contacts": 0, "wall_s": 0.1}
+{"method": "search", "floor": 2, "room": "207", "seed": 92001, "success": true, "gap_m": 0.05, "sim_s": 7.2, "steps": 0, "stopped": false, "dog_contacts": 0, "wall_s": 0.1, "pinned": true}
+{"method": "vla", "floor": 2, "room": "207", "seed": 92002, "success": true, "gap_m": 0.53, "sim_s": 5.6, "steps": 3, "stopped": true, "dog_contacts": 0, "wall_s": 0.7}
+{"method": "expert", "floor": 2, "room": "207", "seed": 92002, "success": true, "gap_m": 0.53, "sim_s": 5.6, "steps": 3, "stopped": true, "dog_contacts": 0, "wall_s": 0.1}
+{"method": "search", "floor": 2, "room": "207", "seed": 92002, "success": true, "gap_m": 0.26, "sim_s": 6.0, "steps": 0, "stopped": false, "dog_contacts": 0, "wall_s": 0.1, "pinned": true}
+{"method": "vla", "floor": 2, "room": "219", "seed": 92037, "success": true, "gap_m": 0.45, "sim_s": 16.9, "steps": 9, "stopped": true, "dog_contacts": 0, "wall_s": 2.1}
+{"method": "expert", "floor": 2, "room": "219", "seed": 92037, "success": true, "gap_m": 0.1, "sim_s": 29.7, "steps": 15, "stopped": true, "dog_contacts": 0, "wall_s": 0.5}
+{"method": "search", "floor": 2, "room": "219", "seed": 92037, "success": true, "gap_m": 0.19, "sim_s": 15.9, "steps": 0, "stopped": false, "dog_contacts": 0, "wall_s": 0.3, "pinned": true}
+{"method": "vla", "floor": 2, "room": "219", "seed": 92038, "success": true, "gap_m": 0.33, "sim_s": 9.5, "steps": 5, "stopped": true, "dog_contacts": 0, "wall_s": 1.2}
+{"method": "expert", "floor": 2, "room": "219", "seed": 92038, "success": true, "gap_m": 0.33, "sim_s": 9.5, "steps": 5, "stopped": true, "dog_contacts": 0, "wall_s": 0.2}
+{"method": "search", "floor": 2, "room": "219", "seed": 92038, "success": true, "gap_m": 0.18, "sim_s": 8.0, "steps": 0, "stopped": false, "dog_contacts": 0, "wall_s": 0.2, "pinned": true}
+{"method": "vla", "floor": 2, "room": "219", "seed": 92039, "success": true, "gap_m": 0.17, "sim_s": 12.5, "steps": 6, "stopped": true, "dog_contacts": 0, "wall_s": 1.4}
+{"method": "expert", "floor": 2, "room": "219", "seed": 92039, "success": true, "gap_m": 0.17, "sim_s": 12.5, "steps": 6, "stopped": true, "dog_contacts": 0, "wall_s": 0.2}
+{"method": "search", "floor": 2, "room": "219", "seed": 92039, "success": true, "gap_m": 0.11, "sim_s": 9.0, "steps": 0, "stopped": false, "dog_contacts": 0, "wall_s": 0.1, "pinned": true}
+{"method": "vla", "floor": 2, "room": "226", "seed": 92074, "success": false, "gap_m": 8.93, "sim_s": 265.5, "steps": 120, "stopped": false, "dog_contacts": 0, "wall_s": 28.0}
+{"method": "expert", "floor": 2, "room": "226", "seed": 92074, "success": true, "gap_m": 0.08, "sim_s": 61.4, "steps": 27, "stopped": true, "dog_contacts": 0, "wall_s": 1.4}
+{"method": "search", "floor": 2, "room": "226", "seed": 92074, "success": true, "gap_m": 0.24, "sim_s": 27.7, "steps": 0, "stopped": false, "dog_contacts": 0, "wall_s": 0.5, "pinned": true}
+{"method": "vla", "floor": 2, "room": "226", "seed": 92075, "success": false, "gap_m": 31.04, "sim_s": 247.5, "steps": 120, "stopped": false, "dog_contacts": 0, "wall_s": 27.3}
+{"method": "expert", "floor": 2, "room": "226", "seed": 92075, "success": true, "gap_m": 0.45, "sim_s": 53.8, "steps": 24, "stopped": true, "dog_contacts": 0, "wall_s": 1.3}
+{"method": "search", "floor": 2, "room": "226", "seed": 92075, "success": true, "gap_m": -0.07, "sim_s": 58.4, "steps": 0, "stopped": false, "dog_contacts": 0, "wall_s": 0.8, "pinned": true}
+{"method": "vla", "floor": 2, "room": "226", "seed": 92076, "success": true, "gap_m": 0.58, "sim_s": 19.1, "steps": 11, "stopped": true, "dog_contacts": 0, "wall_s": 2.5}
+{"method": "expert", "floor": 2, "room": "226", "seed": 92076, "success": true, "gap_m": 0.39, "sim_s": 22.9, "steps": 11, "stopped": true, "dog_contacts": 0, "wall_s": 0.6}
+{"method": "search", "floor": 2, "room": "226", "seed": 92076, "success": true, "gap_m": 0.24, "sim_s": 11.7, "steps": 0, "stopped": false, "dog_contacts": 0, "wall_s": 0.3, "pinned": true}
+{"method": "vla", "floor": 2, "room": "240", "seed": 92111, "success": true, "gap_m": 0.31, "sim_s": 44.2, "steps": 21, "stopped": true, "dog_contacts": 0, "wall_s": 4.7}
+{"method": "expert", "floor": 2, "room": "240", "seed": 92111, "success": true, "gap_m": 0.49, "sim_s": 92.0, "steps": 40, "stopped": true, "dog_contacts": 0, "wall_s": 2.0}
+{"method": "search", "floor": 2, "room": "240", "seed": 92111, "success": true, "gap_m": 0.19, "sim_s": 34.5, "steps": 0, "stopped": false, "dog_contacts": 0, "wall_s": 0.4, "pinned": true}
+{"method": "vla", "floor": 2, "room": "240", "seed": 92112, "success": true, "gap_m": 0.36, "sim_s": 112.2, "steps": 53, "stopped": true, "dog_contacts": 0, "wall_s": 12.0}
+{"method": "expert", "floor": 2, "room": "240", "seed": 92112, "success": true, "gap_m": 0.3, "sim_s": 90.8, "steps": 42, "stopped": true, "dog_contacts": 0, "wall_s": 1.9}
+{"method": "search", "floor": 2, "room": "240", "seed": 92112, "success": true, "gap_m": -0.07, "sim_s": 44.4, "steps": 0, "stopped": false, "dog_contacts": 0, "wall_s": 0.6, "pinned": true}
+{"method": "vla", "floor": 2, "room": "240", "seed": 92113, "success": true, "gap_m": 0.26, "sim_s": 90.2, "steps": 43, "stopped": true, "dog_contacts": 0, "wall_s": 9.8}
+{"method": "expert", "floor": 2, "room": "240", "seed": 92113, "success": true, "gap_m": 0.15, "sim_s": 75.0, "steps": 37, "stopped": true, "dog_contacts": 0, "wall_s": 1.6}
+{"method": "search", "floor": 2, "room": "240", "seed": 92113, "success": true, "gap_m": 0.16, "sim_s": 36.7, "steps": 0, "stopped": false, "dog_contacts": 0, "wall_s": 0.5, "pinned": true}

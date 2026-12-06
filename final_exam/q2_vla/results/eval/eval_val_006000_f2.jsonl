@@ -1,0 +1,15 @@
+{"method": "vla", "floor": 2, "room": "200", "seed": 72000, "success": false, "gap_m": 22.91, "sim_s": 191.9, "steps": 120, "stopped": false, "dog_contacts": 0, "wall_s": 27.7}
+{"method": "vla", "floor": 2, "room": "200", "seed": 72001, "success": false, "gap_m": 18.57, "sim_s": 194.3, "steps": 120, "stopped": false, "dog_contacts": 0, "wall_s": 27.2}
+{"method": "vla", "floor": 2, "room": "200", "seed": 72002, "success": false, "gap_m": 16.62, "sim_s": 166.5, "steps": 120, "stopped": false, "dog_contacts": 0, "wall_s": 27.0}
+{"method": "vla", "floor": 2, "room": "200", "seed": 72003, "success": false, "gap_m": 7.04, "sim_s": 233.5, "steps": 120, "stopped": false, "dog_contacts": 0, "wall_s": 27.5}
+{"method": "vla", "floor": 2, "room": "200", "seed": 72004, "success": true, "gap_m": 0.19, "sim_s": 36.7, "steps": 17, "stopped": true, "dog_contacts": 0, "wall_s": 4.0}
+{"method": "vla", "floor": 2, "room": "206", "seed": 72000, "success": true, "gap_m": 0.19, "sim_s": 29.7, "steps": 13, "stopped": true, "dog_contacts": 0, "wall_s": 3.3}
+{"method": "vla", "floor": 2, "room": "206", "seed": 72001, "success": true, "gap_m": 0.35, "sim_s": 44.2, "steps": 25, "stopped": true, "dog_contacts": 0, "wall_s": 6.0}
+{"method": "vla", "floor": 2, "room": "206", "seed": 72002, "success": true, "gap_m": 0.35, "sim_s": 49.6, "steps": 24, "stopped": true, "dog_contacts": 0, "wall_s": 5.7}
+{"method": "vla", "floor": 2, "room": "206", "seed": 72003, "success": true, "gap_m": 0.62, "sim_s": 37.4, "steps": 18, "stopped": true, "dog_contacts": 0, "wall_s": 4.3}
+{"method": "vla", "floor": 2, "room": "206", "seed": 72004, "success": true, "gap_m": 0.37, "sim_s": 39.4, "steps": 20, "stopped": true, "dog_contacts": 0, "wall_s": 4.7}
+{"method": "vla", "floor": 2, "room": "221", "seed": 72000, "success": false, "gap_m": 9.6, "sim_s": 195.3, "steps": 120, "stopped": false, "dog_contacts": 0, "wall_s": 27.3}
+{"method": "vla", "floor": 2, "room": "221", "seed": 72001, "success": true, "gap_m": 0.2, "sim_s": 83.6, "steps": 38, "stopped": true, "dog_contacts": 0, "wall_s": 8.7}
+{"method": "vla", "floor": 2, "room": "221", "seed": 72002, "success": true, "gap_m": 0.37, "sim_s": 34.5, "steps": 17, "stopped": true, "dog_contacts": 0, "wall_s": 3.9}
+{"method": "vla", "floor": 2, "room": "221", "seed": 72003, "success": true, "gap_m": 0.4, "sim_s": 103.0, "steps": 42, "stopped": true, "dog_contacts": 0, "wall_s": 9.9}
+{"method": "vla", "floor": 2, "room": "221", "seed": 72004, "success": true, "gap_m": 0.12, "sim_s": 35.1, "steps": 17, "stopped": true, "dog_contacts": 0, "wall_s": 3.9}

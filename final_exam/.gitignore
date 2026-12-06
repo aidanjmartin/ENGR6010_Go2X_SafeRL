@@ -1,0 +1,4 @@
+# The root .gitignore drops every data/ folder and *.jsonl file. The final exam deliverables (training data in a
+# folder, training metrics) need them, so this folder re-includes both.
+!data/
+!*.jsonl
