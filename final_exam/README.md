@@ -11,6 +11,7 @@ Each folder holds its training data (`data/`), training code, results, and a det
 come from the Go2X_Tello_Team project's Stage 3 walks through the AEB first floor (December 2026).
 
 `jobs/` holds the scripts that ran everything on the lab PC (basengd, RTX 4000 Ada): a one-time setup, and numbered
-jobs run in order by `run_after_maple.sh`, which starts GPU work only when the lab's other GPU jobs are idle.
+jobs run in order by `run_after_maple.sh`, which starts GPU work only when the lab's other GPU jobs are idle. [`RUNBOOK.md`](RUNBOOK.md) covers the overnight
+jobs, how to check on them, and the real Go2 X session for Question 2.
 
 Video: (YouTube link)
