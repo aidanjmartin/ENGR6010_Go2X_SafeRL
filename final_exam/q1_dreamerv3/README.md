@@ -92,6 +92,7 @@ each array holds.
 | `configs_go2.yaml` | settings, plus a CPU smoke-test setting |
 | `evaluate.py` | success, collision and timeout rates on fixed scenes against two baselines; open-loop LiDAR prediction |
 | `plot_training.py` | training curves and world-model losses |
+| `render_rollouts.py` | top-down videos of evaluation rollouts (room, LiDAR beams, path, commands) |
 | `export_data.py` | copies a sample of the replay buffer into `data/` |
 | `real_walks_to_replay.py` | real Go2 X walks to replay episodes |
 | `eval_real.py` | the world model and actor on held-out real walks (no motion sent) |
@@ -115,6 +116,7 @@ fine-tune in order, as they ran on basengd.
   - `training_curve.png`, `world_model_losses.png`
   - `openloop.png`: LiDAR prediction error while the world model imagines up to 15 steps ahead without
     observations
+  - `videos/`: 3 rollouts per scene family, and all of them in `all_rollouts.mp4`
 - `results/real_s0/`: the same agent on the two held-out real walks (`real_eval.json`)
   - the world model's LiDAR prediction on real data next to simulation
   - the actor in shadow beside the commands the navigation stack sent

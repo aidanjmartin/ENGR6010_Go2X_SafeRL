@@ -69,6 +69,7 @@ In this folder:
 | :--- | :--- |
 | `record_vla_episodes.py` | simulation videos: the camera image the model saw and its action, beside a top-down map |
 | `real_dog_vla.py` | the same model on the real Go2 X (below) |
+| `make_run_video.py` | the video of a real run: the camera with each decision, its scores and the model's input image |
 
 ## Results in simulation (`results/`)
 
@@ -127,6 +128,8 @@ Each run writes `~/robot-team-data/vla_room/<time>_vla_room/`:
 - `decisions.jsonl`: one line per action, with the action, the scores, the odometry pose and the step result
 - `inputs/step_NNN.jpg`: the exact 320 x 240 image the model received
 - `record/camera.mp4`: the full camera stream, for the video
+
+`python final_exam/q2_vla/make_run_video.py <run folder>` then writes `run_video.mp4` in the run folder.
 
 `--real-hfov <degrees>` crops the camera to the simulated 90 degree view once the Go2 camera's field of view is
 measured; without it the full width is used, which shows the model a wider view than it was trained on.

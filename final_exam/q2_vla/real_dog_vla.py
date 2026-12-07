@@ -31,8 +31,9 @@ floor appear within 0.35 m ahead of the body's front.
     python ~/ENGR6010_Go2X_SafeRL/final_exam/q2_vla/real_dog_vla.py --dog mock --test-video <camera.mp4>  # no robot
 
 Output in <data-dir>/<stamp>_vla_room/: header.json, decisions.jsonl (one line per action: step, action, scores,
-odometry pose, forward length, clearance, frame age), inputs/step_NNN.jpg (the exact 320 x 240 policy input) and
-record/camera.mp4 (the full camera stream) for the video.
+odometry pose, forward length, clearance, frame age, and the decision's and its camera frame's
+time.monotonic_ns(), the clock camera_frames.jsonl uses), inputs/step_NNN.jpg (the exact 320 x 240 policy input) and
+record/camera.mp4 (the full camera stream) for the video; make_run_video.py puts them together.
 """
 import argparse
 import json
@@ -330,7 +331,8 @@ def main():
             conn.send({"image": img.tobytes(), "h": 240, "w": 320, "state": state, "task": INSTRUCTION})
             rep = conn.recv()
             act = int(rep["action"])
-            rec = {"step": n, "t_s": round(time.monotonic() - t0, 2), "action": ACTIONS[act],
+            rec = {"step": n, "t_s": round(time.monotonic() - t0, 2), "t_mono_ns": time.monotonic_ns(),
+                   "frame_t_mono_ns": int(t_ns), "action": ACTIONS[act],
                    "scores": [round(float(v), 3) for v in rep["scores"]],
                    "frame_age_s": round((time.monotonic_ns() - t_ns) / 1e9, 3), "pose_odom": list(wait_pose(dog)),
                    "clearance_m": clearance.get() if clearance is not None else None}
@@ -363,6 +365,7 @@ def main():
             dog.close()
             log.close()
             summary = {"end_reason": end_reason, "actions": n, "duration_s": round(time.monotonic() - t0, 1),
+                       "t0_mono_ns": int(t0 * 1e9),
                        "folder": str(out)}
             (out / "summary.json").write_text(json.dumps(summary, indent=1))
             print(summary, flush=True)

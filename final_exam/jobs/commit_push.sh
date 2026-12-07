@@ -28,7 +28,8 @@ git add -A final_exam
 if git diff --cached --quiet; then
   echo "nothing new to commit"
 else
-  git commit -q -m "$MSG"
+  git commit -q -m "$MSG" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01YQqgxDaPQUesseA6nzstfy"
   echo "committed: $(git log --oneline -1)"
 fi
 for i in $(seq 1 30); do
