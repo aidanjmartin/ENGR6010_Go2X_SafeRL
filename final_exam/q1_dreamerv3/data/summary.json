@@ -1,0 +1,24 @@
+{
+ "run": "runs/dreamer/go2_nav_s0",
+ "all": {
+  "episodes": 1266,
+  "steps": 205288,
+  "success": 771,
+  "collision": 493,
+  "timeout": 2
+ },
+ "prefill": {
+  "episodes": 25,
+  "steps": 5018,
+  "success": 0,
+  "collision": 24,
+  "timeout": 1
+ },
+ "policy_sample": {
+  "episodes": 1241,
+  "steps": 200270,
+  "success": 771,
+  "collision": 469,
+  "timeout": 1
+ }
+}

@@ -1,0 +1,132 @@
+act: SiLU
+action_repeat: 1
+actor:
+  layers: 2
+  dist: normal
+  entropy: 0.0003
+  unimix_ratio: 0.01
+  std: learned
+  min_std: 0.1
+  max_std: 1.0
+  temp: 0.1
+  lr: 3.0e-05
+  eps: 1.0e-05
+  grad_clip: 100.0
+  outscale: 1.0
+batch_length: 64
+batch_size: 16
+compile: false
+cont_head:
+  layers: 2
+  loss_scale: 1.0
+  outscale: 1.0
+critic:
+  layers: 2
+  dist: symlog_disc
+  slow_target: true
+  slow_target_update: 1
+  slow_target_fraction: 0.02
+  lr: 3.0e-05
+  eps: 1.0e-05
+  grad_clip: 100.0
+  outscale: 0.0
+dataset_size: 1000000
+debug: false
+decoder:
+  mlp_keys: lidar|goal|proprio
+  cnn_keys: $^
+  act: SiLU
+  norm: true
+  cnn_depth: 32
+  kernel_size: 4
+  minres: 4
+  mlp_layers: 3
+  mlp_units: 512
+  cnn_sigmoid: false
+  image_dist: mse
+  vector_dist: symlog_mse
+  outscale: 1.0
+deterministic_run: false
+device: cuda:0
+disag_action_cond: false
+disag_layers: 4
+disag_log: true
+disag_models: 10
+disag_offset: 1
+disag_target: stoch
+disag_units: 400
+discount: 0.99
+discount_lambda: 0.95
+dyn_deter: 512
+dyn_discrete: 32
+dyn_hidden: 512
+dyn_mean_act: none
+dyn_min_std: 0.1
+dyn_rec_depth: 1
+dyn_scale: 0.5
+dyn_std_act: sigmoid2
+dyn_stoch: 32
+encoder:
+  mlp_keys: lidar|goal|proprio
+  cnn_keys: $^
+  act: SiLU
+  norm: true
+  cnn_depth: 32
+  kernel_size: 4
+  minres: 4
+  mlp_layers: 3
+  mlp_units: 512
+  symlog_inputs: true
+envs: 1
+eval_episode_num: 20
+eval_every: 20000.0
+eval_state_mean: false
+evaldir: null
+expl_behavior: greedy
+expl_extr_scale: 0.0
+expl_intr_scale: 1.0
+expl_until: 0
+grad_clip: 1000
+grad_heads:
+- decoder
+- reward
+- cont
+grayscale: false
+imag_gradient: dynamics
+imag_gradient_mix: 0.0
+imag_horizon: 15
+initial: learned
+kl_free: 1.0
+log_every: 2000.0
+logdir: runs/dreamer/go2_nav_s0
+model_lr: 0.0001
+norm: true
+offline_evaldir: ''
+offline_traindir: ''
+opt: adam
+opt_eps: 1.0e-08
+parallel: false
+precision: 32
+prefill: 5000
+pretrain: 100
+rep_scale: 0.1
+reset_every: 0
+reward_EMA: true
+reward_head:
+  layers: 2
+  dist: symlog_disc
+  loss_scale: 1.0
+  outscale: 0.0
+seed: 0
+size:
+- 64
+- 64
+steps: 400000.0
+task: go2_nav
+time_limit: 800
+train_ratio: 512
+traindir: null
+unimix_ratio: 0.01
+units: 512
+video_pred_log: false
+weight_decay: 0.0

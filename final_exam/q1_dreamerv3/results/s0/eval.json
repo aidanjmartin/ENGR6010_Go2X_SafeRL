@@ -1,0 +1,104 @@
+{
+ "dreamer": {
+  "clutter": {
+   "n": 100,
+   "success_rate": 0.86,
+   "collision_rate": 0.14,
+   "timeout_rate": 0.0,
+   "mean_time_to_goal_s": 7.14941860465116,
+   "mean_return": 12.388652665115394
+  },
+  "corridor": {
+   "n": 100,
+   "success_rate": 0.67,
+   "collision_rate": 0.33,
+   "timeout_rate": 0.0,
+   "mean_time_to_goal_s": 12.79179104477612,
+   "mean_return": 12.70445802933764
+  },
+  "turn": {
+   "n": 100,
+   "success_rate": 0.77,
+   "collision_rate": 0.23,
+   "timeout_rate": 0.0,
+   "mean_time_to_goal_s": 13.054545454545455,
+   "mean_return": 13.235929981942123
+  },
+  "all": {
+   "n": 300,
+   "success_rate": 0.7666666666666667,
+   "collision_rate": 0.23333333333333334,
+   "timeout_rate": 0.0,
+   "mean_time_to_goal_s": 10.770000000000001,
+   "mean_return": 12.77634689213172
+  }
+ },
+ "go_to_goal": {
+  "clutter": {
+   "n": 100,
+   "success_rate": 0.75,
+   "collision_rate": 0.25,
+   "timeout_rate": 0.0,
+   "mean_time_to_goal_s": 6.826666666666667,
+   "mean_return": 9.663154209070541
+  },
+  "corridor": {
+   "n": 100,
+   "success_rate": 0.17,
+   "collision_rate": 0.83,
+   "timeout_rate": 0.0,
+   "mean_time_to_goal_s": 12.876470588235296,
+   "mean_return": -1.5227939737653278
+  },
+  "turn": {
+   "n": 100,
+   "success_rate": 0.0,
+   "collision_rate": 1.0,
+   "timeout_rate": 0.0,
+   "mean_time_to_goal_s": null,
+   "mean_return": -8.576683222163993
+  },
+  "all": {
+   "n": 300,
+   "success_rate": 0.30666666666666664,
+   "collision_rate": 0.6933333333333334,
+   "timeout_rate": 0.0,
+   "mean_time_to_goal_s": 7.944565217391306,
+   "mean_return": -0.14544099561959267
+  }
+ },
+ "random": {
+  "clutter": {
+   "n": 100,
+   "success_rate": 0.0,
+   "collision_rate": 0.23,
+   "timeout_rate": 0.77,
+   "mean_time_to_goal_s": null,
+   "mean_return": -5.834202770622586
+  },
+  "corridor": {
+   "n": 100,
+   "success_rate": 0.0,
+   "collision_rate": 0.5,
+   "timeout_rate": 0.5,
+   "mean_time_to_goal_s": null,
+   "mean_return": -8.007146890469876
+  },
+  "turn": {
+   "n": 100,
+   "success_rate": 0.0,
+   "collision_rate": 0.54,
+   "timeout_rate": 0.46,
+   "mean_time_to_goal_s": null,
+   "mean_return": -8.447644381501567
+  },
+  "all": {
+   "n": 300,
+   "success_rate": 0.0,
+   "collision_rate": 0.42333333333333334,
+   "timeout_rate": 0.5766666666666667,
+   "mean_time_to_goal_s": null,
+   "mean_return": -7.429664680864676
+  }
+ }
+}

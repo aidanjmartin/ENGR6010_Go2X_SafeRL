@@ -1,0 +1,177 @@
+{
+ "20261205T221001Z": {
+  "steps_read": 582,
+  "saturated_fraction": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "episodes": 1,
+  "episode_steps": [
+   147
+  ]
+ },
+ "20261205T222226Z": {
+  "steps_read": 1304,
+  "saturated_fraction": [
+   0.0,
+   0.0,
+   0.081
+  ],
+  "episodes": 2,
+  "episode_steps": [
+   653,
+   393
+  ]
+ },
+ "20261205T223916Z": {
+  "steps_read": 2963,
+  "saturated_fraction": [
+   0.0,
+   0.0,
+   0.077
+  ],
+  "episodes": 7,
+  "episode_steps": [
+   800,
+   800,
+   373,
+   215,
+   186,
+   114,
+   160
+  ]
+ },
+ "20261205T225227Z": {
+  "steps_read": 5950,
+  "saturated_fraction": [
+   0.0,
+   0.0,
+   0.174
+  ],
+  "episodes": 10,
+  "episode_steps": [
+   342,
+   409,
+   614,
+   612,
+   611,
+   612,
+   612,
+   611,
+   579,
+   325
+  ]
+ },
+ "20261205T231301Z": {
+  "steps_read": 1279,
+  "saturated_fraction": [
+   0.0,
+   0.0,
+   0.016
+  ],
+  "episodes": 2,
+  "episode_steps": [
+   800,
+   311
+  ]
+ },
+ "20261205T232032Z": {
+  "steps_read": 2307,
+  "saturated_fraction": [
+   0.0,
+   0.0,
+   0.075
+  ],
+  "episodes": 4,
+  "episode_steps": [
+   318,
+   800,
+   800,
+   90
+  ]
+ },
+ "20261205T233646Z": {
+  "steps_read": 1353,
+  "saturated_fraction": [
+   0.0,
+   0.0,
+   0.299
+  ],
+  "episodes": 2,
+  "episode_steps": [
+   800,
+   436
+  ]
+ },
+ "20261205T235515Z": {
+  "steps_read": 6173,
+  "saturated_fraction": [
+   0.0,
+   0.0,
+   0.122
+  ],
+  "episodes": 8,
+  "episode_steps": [
+   363,
+   800,
+   800,
+   800,
+   800,
+   800,
+   800,
+   800
+  ]
+ },
+ "20261206T005340Z": {
+  "steps_read": 2347,
+  "saturated_fraction": [
+   0.0,
+   0.0,
+   0.065
+  ],
+  "episodes": 3,
+  "episode_steps": [
+   800,
+   800,
+   628
+  ]
+ },
+ "20261206T011405Z": {
+  "steps_read": 2556,
+  "saturated_fraction": [
+   0.375,
+   0.0,
+   0.264
+  ],
+  "episodes": 4,
+  "episode_steps": [
+   800,
+   721,
+   800,
+   66
+  ]
+ },
+ "20261206T013716Z": {
+  "steps_read": 2970,
+  "saturated_fraction": [
+   0.462,
+   0.0,
+   0.253
+  ],
+  "episodes": 5,
+  "episode_steps": [
+   171,
+   800,
+   800,
+   800,
+   132
+  ]
+ },
+ "_total": {
+  "walks": 11,
+  "episodes": 48,
+  "steps": 26804,
+  "minutes": 22.3
+ }
+}
