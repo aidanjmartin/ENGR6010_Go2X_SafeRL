@@ -64,7 +64,11 @@ def main():
         if j >= 0:
             d = decisions[j]
             text(img, f"step {d['step'] + 1}: {d['action']}", (16, 34), 0.9)
-            text(img, "scores  " + "   ".join(f"{a_[0]} {s:+.2f}" for a_, s in zip(ACTIONS, d["scores"])), (16, 64), 0.55)
+            if "scores" in d:
+                text(img, "scores  " + "   ".join(f"{a_[0]} {s:+.2f}" for a_, s in zip(ACTIONS, d["scores"])),
+                     (16, 64), 0.55)
+            elif "note" in d:
+                text(img, d["note"], (16, 64), 0.55)
             if "moved_m" in d:
                 text(img, f"walked {d['moved_m']:.2f} m ({d['result']})", (16, 90), 0.55)
             elif "turned_deg" in d:
@@ -79,7 +83,7 @@ def main():
                 img[10:250, W - 330:W - 10] = inset
                 cv2.rectangle(img, (W - 331, 9), (W - 9, 251), (255, 255, 255), 1)
                 img[256:280, W - 331:W - 9] = (25, 25, 25)
-                text(img, "model input", (W - 322, 274), 0.5)
+                text(img, "model input" if "scores" in d else "detector input", (W - 322, 274), 0.5)
         else:
             text(img, "standing up", (16, 34), 0.9)
         text(img, header["instruction"], (16, H - 18), 0.6)

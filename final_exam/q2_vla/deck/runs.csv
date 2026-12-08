@@ -1,0 +1,17 @@
+run,method,target,end_reason,steps,wall_s,walked_m,final_clearance_m,chair_gap_m,connected,moved,success
+20261208T195054Z_search_deterministic,deterministic,blue chair,blocked by an obstacle,3,7.4,0.0,0.16,,True,False,False
+20261208T195134Z_search_deterministic,deterministic,blue chair,blocked by an obstacle,6,10.2,0.08,0.07,,True,False,False
+20261208T195229Z_search_deterministic,deterministic,blue chair,"error: DataChannelTimeoutError: Data channel setup timed out after 15s — the WebRTC peer never reached `connected` (peer=connecting, ice=checking). This usually means ICE/DTLS failed — another WebRTC client is probably holding the slot, the network is flaky, or a stale peer on the robot hasn't been released yet. Try again in 10–20 s, or kill any other connected client (mobile apk, second script).",0,15.7,0.0,,,False,False,False
+20261208T195859Z_search_deterministic,deterministic,blue chair,blocked by an obstacle,3,7.5,0.0,0.05,,True,False,False
+20261208T201634Z_search_deterministic,deterministic,blue chair,error: RobotBusyError: Robot is connected by another WebRTC client. Close the official mobile app (or any other connected client) and try again.,0,0.7,0.0,,,False,False,False
+20261208T201651Z_search_deterministic,deterministic,blue chair,blocked by an obstacle,3,7.5,0.0,0.06,,True,False,False
+20261208T201740Z_search_deterministic,deterministic,blue chair,blocked by an obstacle,3,7.8,0.0,0.07,,True,False,False
+20261208T202055Z_search_deterministic,deterministic,blue chair,"error: LocalSignalingPortError: Robot at <dog address> is not exposing a signaling port (tried 9991, 8081). Check the IP / power / Wi-Fi network / firewall on the robot.",0,2.3,0.0,,,False,False,False
+20261208T202122Z_search_deterministic,deterministic,blue chair,blocked by an obstacle,33,30.8,2.74,0.31,,True,True,False
+20261208T202250Z_search_deterministic,deterministic,blue chair,stopped at the chair,21,21.1,2.07,0.45,0.46,True,True,True
+20261208T202852Z_search_probabilistic,probabilistic,blue chair,stopped at the chair,8,18.9,2.18,0.5,0.49,True,True,True
+20261208T202937Z_search_probabilistic,probabilistic,blue chair,"error: LocalSignalingPortError: Robot at <dog address> is not exposing a signaling port (tried 9991, 8081). Check the IP / power / Wi-Fi network / firewall on the robot.",0,2.6,0.0,,,False,False,False
+20261208T203003Z_search_probabilistic,probabilistic,blue chair,stopped at the chair,11,19.9,2.34,0.49,0.49,True,True,True
+20261208T203317Z_vla_room,SmolVLA,red chair (SmolVLA instruction),max actions,60,109.9,0.4,1.88,,True,True,False
+20261208T204028Z_vla_room,SmolVLA,red chair (SmolVLA instruction),policy chose stop,34,69.4,3.04,0.26,,True,True,True
+20261208T204532Z_vla_room,SmolVLA,red chair (SmolVLA instruction),policy chose stop,37,66.8,3.65,0.22,,True,True,True

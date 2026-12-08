@@ -2,3 +2,6 @@
 # folder, training metrics) need them, so this folder re-includes both.
 !data/
 !*.jsonl
+
+# Videos are deliverables here (the root .gitignore drops every *.mp4).
+!*.mp4

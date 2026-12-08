@@ -1,0 +1,21 @@
+{
+ "args": {
+  "dog": "wireless-ap",
+  "hardware": true,
+  "dog_ip": null,
+  "port": 6011,
+  "real_hfov": 74.9,
+  "max_actions": 60,
+  "t_max": 240.0,
+  "test_video": null,
+  "data_dir": "~/robot-team-data/vla_room"
+ },
+ "instruction": "Go into the room, find the red chair, and stop in front of it.",
+ "actions": [
+  "forward",
+  "left",
+  "right",
+  "stop"
+ ],
+ "start_utc": "20261208T204532Z"
+}

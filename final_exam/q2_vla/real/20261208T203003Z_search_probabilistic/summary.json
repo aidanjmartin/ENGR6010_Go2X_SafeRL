@@ -1,0 +1,8 @@
+{
+ "end_reason": "stopped at the chair",
+ "actions": 11,
+ "duration_s": 19.9,
+ "t0_mono_ns": 256691264305305,
+ "final_clearance_m": 0.500480038047508,
+ "folder": "~/robot-team-data/vla_room/20261208T203003Z_search_probabilistic"
+}

@@ -1,0 +1,8 @@
+{
+ "end_reason": "blocked by an obstacle",
+ "actions": 6,
+ "duration_s": 10.2,
+ "t0_mono_ns": 254381845604517,
+ "final_clearance_m": 0.062351597155556104,
+ "folder": "~/robot-team-data/vla_room/20261208T195134Z_search_deterministic"
+}

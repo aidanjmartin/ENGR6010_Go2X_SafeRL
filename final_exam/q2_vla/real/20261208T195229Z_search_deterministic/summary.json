@@ -1,0 +1,8 @@
+{
+ "end_reason": "error: DataChannelTimeoutError: Data channel setup timed out after 15s \u2014 the WebRTC peer never reached `connected` (peer=connecting, ice=checking). This usually means ICE/DTLS failed \u2014 another WebRTC client is probably holding the slot, the network is flaky, or a stale peer on the robot hasn't been released yet. Try again in 10\u201320 s, or kill any other connected client (mobile apk, second script).",
+ "actions": 0,
+ "duration_s": 15.7,
+ "t0_mono_ns": 254437115738261,
+ "final_clearance_m": null,
+ "folder": "~/robot-team-data/vla_room/20261208T195229Z_search_deterministic"
+}

@@ -1,0 +1,8 @@
+{
+ "end_reason": "error: RobotBusyError: Robot is connected by another WebRTC client. Close the official mobile app (or any other connected client) and try again.",
+ "actions": 0,
+ "duration_s": 0.7,
+ "t0_mono_ns": 255882871956488,
+ "final_clearance_m": null,
+ "folder": "~/robot-team-data/vla_room/20261208T201634Z_search_deterministic"
+}

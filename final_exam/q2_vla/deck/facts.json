@@ -1,0 +1,188 @@
+{
+ "real_attempts": {
+  "value": 16,
+  "source": "runs.csv (from each run's summary.json and decisions.jsonl)"
+ },
+ "real_connection_failures": {
+  "value": 4,
+  "source": "runs.csv (from each run's summary.json and decisions.jsonl)"
+ },
+ "deterministic_attempts": {
+  "value": 10,
+  "source": "runs.csv (from each run's summary.json and decisions.jsonl)"
+ },
+ "deterministic_moved": {
+  "value": 2,
+  "source": "runs.csv (from each run's summary.json and decisions.jsonl)"
+ },
+ "deterministic_successes": {
+  "value": 1,
+  "source": "runs.csv (from each run's summary.json and decisions.jsonl)"
+ },
+ "deterministic_success_wall_s": {
+  "value": [
+   21.1
+  ],
+  "source": "runs.csv (from each run's summary.json and decisions.jsonl)"
+ },
+ "deterministic_success_walked_m": {
+  "value": [
+   2.07
+  ],
+  "source": "runs.csv (from each run's summary.json and decisions.jsonl)"
+ },
+ "deterministic_success_final_clearance_m": {
+  "value": [
+   0.45
+  ],
+  "source": "runs.csv (from each run's summary.json and decisions.jsonl)"
+ },
+ "probabilistic_attempts": {
+  "value": 3,
+  "source": "runs.csv (from each run's summary.json and decisions.jsonl)"
+ },
+ "probabilistic_moved": {
+  "value": 2,
+  "source": "runs.csv (from each run's summary.json and decisions.jsonl)"
+ },
+ "probabilistic_successes": {
+  "value": 2,
+  "source": "runs.csv (from each run's summary.json and decisions.jsonl)"
+ },
+ "probabilistic_success_wall_s": {
+  "value": [
+   18.9,
+   19.9
+  ],
+  "source": "runs.csv (from each run's summary.json and decisions.jsonl)"
+ },
+ "probabilistic_success_walked_m": {
+  "value": [
+   2.18,
+   2.34
+  ],
+  "source": "runs.csv (from each run's summary.json and decisions.jsonl)"
+ },
+ "probabilistic_success_final_clearance_m": {
+  "value": [
+   0.5,
+   0.49
+  ],
+  "source": "runs.csv (from each run's summary.json and decisions.jsonl)"
+ },
+ "SmolVLA_attempts": {
+  "value": 3,
+  "source": "runs.csv (from each run's summary.json and decisions.jsonl)"
+ },
+ "SmolVLA_moved": {
+  "value": 3,
+  "source": "runs.csv (from each run's summary.json and decisions.jsonl)"
+ },
+ "SmolVLA_successes": {
+  "value": 2,
+  "source": "runs.csv (from each run's summary.json and decisions.jsonl)"
+ },
+ "SmolVLA_success_wall_s": {
+  "value": [
+   69.4,
+   66.8
+  ],
+  "source": "runs.csv (from each run's summary.json and decisions.jsonl)"
+ },
+ "SmolVLA_success_walked_m": {
+  "value": [
+   3.04,
+   3.65
+  ],
+  "source": "runs.csv (from each run's summary.json and decisions.jsonl)"
+ },
+ "SmolVLA_success_final_clearance_m": {
+  "value": [
+   0.26,
+   0.22
+  ],
+  "source": "runs.csv (from each run's summary.json and decisions.jsonl)"
+ },
+ "smolvla_real_action_counts": {
+  "value": {
+   "forward": 32,
+   "left": 95,
+   "right": 4,
+   "stop": 2
+  },
+  "source": "runs.csv (from each run's summary.json and decisions.jsonl)"
+ },
+ "smolvla_training_action_mix_pct": {
+  "value": {
+   "forward": 67,
+   "left": 16,
+   "right": 11,
+   "stop": 7
+  },
+  "source": "final_exam/q2_vla/README.md (Training data)"
+ },
+ "sim_search_heldout_success": {
+  "value": {
+   "rate": 0.927,
+   "successes": 114,
+   "episodes": 123,
+   "wilson95": [
+    0.867,
+    0.961
+   ]
+  },
+  "source": "final_exam/q2_vla/results/heldout_summary.json"
+ },
+ "sim_vla_heldout_success": {
+  "value": {
+   "rate": 0.789,
+   "successes": 97,
+   "episodes": 123,
+   "wilson95": [
+    0.708,
+    0.851
+   ]
+  },
+  "source": "final_exam/q2_vla/results/heldout_summary.json"
+ },
+ "sim_expert_heldout_success": {
+  "value": {
+   "rate": 0.951,
+   "successes": 117,
+   "episodes": 123,
+   "wilson95": [
+    0.898,
+    0.977
+   ]
+  },
+  "source": "final_exam/q2_vla/results/heldout_summary.json"
+ },
+ "camera_hfov_deg": {
+  "value": {
+   "median": 74.9,
+   "from_q3": 68.5,
+   "from_q1": 80.7
+  },
+  "source": "final_exam/q2_vla/real/camera_hfov.json (measure_hfov.py)"
+ },
+ "camera_focal_px": {
+  "value": {
+   "q1": 753.5,
+   "median": 836.0,
+   "q3": 940.3
+  },
+  "source": "final_exam/q2_vla/real/camera_hfov.json"
+ },
+ "camera_hfov_pairs": {
+  "value": 197,
+  "source": "final_exam/q2_vla/real/camera_hfov.json"
+ },
+ "dataset_frames": {
+  "value": 12236,
+  "source": "final_exam/q2_vla/results/dataset_info.json"
+ },
+ "dataset_episodes": {
+  "value": 837,
+  "source": "final_exam/q2_vla/results/dataset_info.json"
+ }
+}

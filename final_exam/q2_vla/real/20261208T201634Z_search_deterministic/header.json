@@ -1,0 +1,22 @@
+{
+ "args": {
+  "method": "deterministic",
+  "dog": "wireless-ap",
+  "hardware": true,
+  "dog_ip": null,
+  "hfov": 74.9,
+  "scan_m": "1.5,3.0",
+  "room_depth": null,
+  "room_width": null,
+  "room_door_m": 0.5,
+  "room_lateral_m": 0.0,
+  "phrase": "blue chair",
+  "contrast_colors": null,
+  "t_max": 300.0,
+  "test_video": null,
+  "data_dir": "~/robot-team-data/vla_room"
+ },
+ "instruction": "Find the blue chair and stop in front of it (deterministic search, OWLv2).",
+ "method": "deterministic",
+ "start_utc": "20261208T201634Z"
+}

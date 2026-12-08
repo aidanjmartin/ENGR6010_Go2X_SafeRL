@@ -264,6 +264,8 @@ def build_dog(a, out):
         real.record_dir.mkdir(parents=True, exist_ok=True)
         clearance = FrontClearance()
         real.voxel_listeners.append(clearance)
+        from twin_record import attach                   # LiDAR odometry and maps for twin_replay.py (logging only)
+        attach(real, out)
         backend = real
         if a.dog.startswith("shadow"):
             from hw.shadow_dog import ShadowDogBackend

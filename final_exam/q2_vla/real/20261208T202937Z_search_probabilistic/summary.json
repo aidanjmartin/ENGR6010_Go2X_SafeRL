@@ -1,0 +1,8 @@
+{
+ "end_reason": "error: LocalSignalingPortError: Robot at <dog address> is not exposing a signaling port (tried 9991, 8081). Check the IP / power / Wi-Fi network / firewall on the robot.",
+ "actions": 0,
+ "duration_s": 2.6,
+ "t0_mono_ns": 256665863515651,
+ "final_clearance_m": null,
+ "folder": "~/robot-team-data/vla_room/20261208T202937Z_search_probabilistic"
+}
