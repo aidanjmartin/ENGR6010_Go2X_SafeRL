@@ -120,5 +120,7 @@ fine-tune in order, as they ran on basengd.
 - `results/real_s0/`: the same agent on the two held-out real walks (`real_eval.json`)
   - the world model's LiDAR prediction on real data next to simulation
   - the actor in shadow beside the commands the navigation stack sent
-- `results/s0_real/`, `results/real_s0_real/`: the agent after about 45,000 more steps with the nine other real
-  walks added to its replay buffer, tested on the same scenes and held-out walks
+- `results/s0_real/`, `results/real_s0_real/`: the agent after about 80,000 more simulation steps with the nine other
+  real walks (42 episodes, 23,306 steps) added to its replay buffer (308,542 steps in the buffer at the end), tested
+  on the same scenes and held-out walks. It trained on more simulation as well as on the real walks, so a change
+  from `s0` cannot be credited to the real walks alone
