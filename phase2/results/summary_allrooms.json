@@ -1,0 +1,626 @@
+{
+ "n_results": 492,
+ "levels": {
+  "L0": {
+   "deterministic": {
+    "n": 41,
+    "success": 34,
+    "p": 0.8292682926829268,
+    "lo": 0.6873709004537024,
+    "hi": 0.914748560047261,
+    "wrong_target": 0,
+    "search_failure": 7,
+    "error": 0,
+    "claimed_success": 34,
+    "median_t_success": 6.5,
+    "median_decisions_success": 1.0,
+    "failure_ends": {
+     "search_failure: blocked by an obstacle": 6,
+     "search_failure: approach limit": 1
+    },
+    "wrong_target_near": {}
+   },
+   "probabilistic": {
+    "n": 41,
+    "success": 37,
+    "p": 0.9024390243902439,
+    "lo": 0.7745202448096945,
+    "hi": 0.9614035402470386,
+    "wrong_target": 0,
+    "search_failure": 4,
+    "error": 0,
+    "claimed_success": 37,
+    "median_t_success": 7.5,
+    "median_decisions_success": 3.0,
+    "failure_ends": {
+     "search_failure: blocked by an obstacle": 4
+    },
+    "wrong_target_near": {}
+   },
+   "learned": {
+    "n": 41,
+    "success": 34,
+    "p": 0.8292682926829268,
+    "lo": 0.6873709004537024,
+    "hi": 0.914748560047261,
+    "wrong_target": 0,
+    "search_failure": 7,
+    "error": 0,
+    "claimed_success": 34,
+    "median_t_success": 6.75,
+    "median_decisions_success": 1.0,
+    "failure_ends": {
+     "search_failure: blocked by an obstacle": 6,
+     "search_failure: approach limit": 1
+    },
+    "wrong_target_near": {}
+   }
+  },
+  "L1": {
+   "deterministic": {
+    "n": 41,
+    "success": 30,
+    "p": 0.7317073170731707,
+    "lo": 0.5806617472399707,
+    "hi": 0.8430519471866331,
+    "wrong_target": 0,
+    "search_failure": 11,
+    "error": 0,
+    "claimed_success": 30,
+    "median_t_success": 19.625,
+    "median_decisions_success": 9.0,
+    "failure_ends": {
+     "search_failure: blocked by an obstacle": 4,
+     "search_failure: not found after the last scan point": 7
+    },
+    "wrong_target_near": {}
+   },
+   "probabilistic": {
+    "n": 41,
+    "success": 30,
+    "p": 0.7317073170731707,
+    "lo": 0.5806617472399707,
+    "hi": 0.8430519471866331,
+    "wrong_target": 0,
+    "search_failure": 11,
+    "error": 0,
+    "claimed_success": 29,
+    "median_t_success": 41.125,
+    "median_decisions_success": 22.0,
+    "failure_ends": {
+     "search_failure: decision limit": 10,
+     "search_failure: blocked by an obstacle": 1
+    },
+    "wrong_target_near": {}
+   },
+   "learned": {
+    "n": 41,
+    "success": 32,
+    "p": 0.7804878048780488,
+    "lo": 0.6329469790176472,
+    "hi": 0.8799695984461366,
+    "wrong_target": 0,
+    "search_failure": 9,
+    "error": 0,
+    "claimed_success": 32,
+    "median_t_success": 7.875,
+    "median_decisions_success": 3.0,
+    "failure_ends": {
+     "search_failure: blocked by an obstacle": 3,
+     "search_failure: decision limit": 4,
+     "search_failure: time limit": 2
+    },
+    "wrong_target_near": {}
+   }
+  },
+  "L2": {
+   "deterministic": {
+    "n": 41,
+    "success": 14,
+    "p": 0.34146341463414637,
+    "lo": 0.2155861736664346,
+    "hi": 0.4945044564627312,
+    "wrong_target": 10,
+    "search_failure": 17,
+    "error": 0,
+    "claimed_success": 5,
+    "median_t_success": 13.375,
+    "median_decisions_success": 5.0,
+    "failure_ends": {
+     "search_failure: not found after the last scan point": 9,
+     "search_failure: blocked by an obstacle": 8,
+     "wrong_target: stopped at the chair": 10
+    },
+    "wrong_target_near": {
+     "toolbox": 10
+    }
+   },
+   "probabilistic": {
+    "n": 41,
+    "success": 14,
+    "p": 0.34146341463414637,
+    "lo": 0.2155861736664346,
+    "hi": 0.4945044564627312,
+    "wrong_target": 12,
+    "search_failure": 15,
+    "error": 0,
+    "claimed_success": 6,
+    "median_t_success": 13.875,
+    "median_decisions_success": 5.5,
+    "failure_ends": {
+     "search_failure: decision limit": 9,
+     "search_failure: blocked by an obstacle": 6,
+     "wrong_target: stopped at the chair": 12
+    },
+    "wrong_target_near": {
+     "toolbox": 11,
+     "distractor": 1
+    }
+   },
+   "learned": {
+    "n": 41,
+    "success": 3,
+    "p": 0.07317073170731707,
+    "lo": 0.025197373252564145,
+    "hi": 0.19427740017211292,
+    "wrong_target": 31,
+    "search_failure": 7,
+    "error": 0,
+    "claimed_success": 3,
+    "median_t_success": 7.0,
+    "median_decisions_success": 2.0,
+    "failure_ends": {
+     "search_failure: blocked by an obstacle": 6,
+     "wrong_target: stopped at the chair": 31,
+     "search_failure: approach limit": 1
+    },
+    "wrong_target_near": {
+     "distractor": 28,
+     "toolbox": 3
+    }
+   }
+  },
+  "L3": {
+   "deterministic": {
+    "n": 41,
+    "success": 15,
+    "p": 0.36585365853658536,
+    "lo": 0.23589630416936816,
+    "hi": 0.5187957674783876,
+    "wrong_target": 7,
+    "search_failure": 19,
+    "error": 0,
+    "claimed_success": 4,
+    "median_t_success": 19.6,
+    "median_decisions_success": 9.0,
+    "failure_ends": {
+     "search_failure: not found after the last scan point": 14,
+     "wrong_target: stopped at the chair": 7,
+     "search_failure: blocked by an obstacle": 3,
+     "search_failure: decision limit": 2
+    },
+    "wrong_target_near": {
+     "toolbox": 7
+    }
+   },
+   "probabilistic": {
+    "n": 41,
+    "success": 14,
+    "p": 0.34146341463414637,
+    "lo": 0.2155861736664346,
+    "hi": 0.4945044564627312,
+    "wrong_target": 6,
+    "search_failure": 21,
+    "error": 0,
+    "claimed_success": 3,
+    "median_t_success": 46.05,
+    "median_decisions_success": 30.5,
+    "failure_ends": {
+     "search_failure: decision limit": 17,
+     "wrong_target: stopped at the chair": 6,
+     "search_failure: blocked by an obstacle": 4
+    },
+    "wrong_target_near": {
+     "toolbox": 6
+    }
+   },
+   "learned": {
+    "n": 41,
+    "success": 5,
+    "p": 0.12195121951219512,
+    "lo": 0.053232579973408245,
+    "hi": 0.25544507648844866,
+    "wrong_target": 30,
+    "search_failure": 6,
+    "error": 0,
+    "claimed_success": 5,
+    "median_t_success": 20.0,
+    "median_decisions_success": 2.0,
+    "failure_ends": {
+     "wrong_target: stopped at the chair": 30,
+     "search_failure: blocked by an obstacle": 5,
+     "search_failure: decision limit": 1
+    },
+    "wrong_target_near": {
+     "distractor": 30
+    }
+   }
+  }
+ },
+ "seeds": [
+  0
+ ],
+ "scenes": {
+  "L0": 41,
+  "L1": 41,
+  "L2": 41,
+  "L3": 41
+ },
+ "rooms": 41,
+ "paired": {
+  "L0 learned-deterministic": {
+   "n": 41,
+   "diff": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "a_only": 0,
+   "b_only": 0
+  },
+  "L0 learned-probabilistic": {
+   "n": 41,
+   "diff": -0.07317073170731707,
+   "lo": -0.1951219512195122,
+   "hi": 0.04878048780487805,
+   "a_only": 2,
+   "b_only": 5
+  },
+  "L0 probabilistic-deterministic": {
+   "n": 41,
+   "diff": 0.07317073170731707,
+   "lo": -0.04878048780487805,
+   "hi": 0.1951219512195122,
+   "a_only": 5,
+   "b_only": 2
+  },
+  "L1 learned-deterministic": {
+   "n": 41,
+   "diff": 0.04878048780487805,
+   "lo": -0.04878048780487805,
+   "hi": 0.14634146341463414,
+   "a_only": 3,
+   "b_only": 1
+  },
+  "L1 learned-probabilistic": {
+   "n": 41,
+   "diff": 0.04878048780487805,
+   "lo": -0.04878048780487805,
+   "hi": 0.14634146341463414,
+   "a_only": 3,
+   "b_only": 1
+  },
+  "L1 probabilistic-deterministic": {
+   "n": 41,
+   "diff": 0.0,
+   "lo": -0.0975609756097561,
+   "hi": 0.0975609756097561,
+   "a_only": 2,
+   "b_only": 2
+  },
+  "L2 learned-deterministic": {
+   "n": 41,
+   "diff": -0.2682926829268293,
+   "lo": -0.43902439024390244,
+   "hi": -0.12195121951219512,
+   "a_only": 1,
+   "b_only": 12
+  },
+  "L2 learned-probabilistic": {
+   "n": 41,
+   "diff": -0.2682926829268293,
+   "lo": -0.4146341463414634,
+   "hi": -0.12195121951219512,
+   "a_only": 1,
+   "b_only": 12
+  },
+  "L2 probabilistic-deterministic": {
+   "n": 41,
+   "diff": 0.0,
+   "lo": -0.07317073170731707,
+   "hi": 0.07317073170731707,
+   "a_only": 1,
+   "b_only": 1
+  },
+  "L3 learned-deterministic": {
+   "n": 41,
+   "diff": -0.24390243902439024,
+   "lo": -0.4146341463414634,
+   "hi": -0.07317073170731707,
+   "a_only": 3,
+   "b_only": 13
+  },
+  "L3 learned-probabilistic": {
+   "n": 41,
+   "diff": -0.21951219512195122,
+   "lo": -0.3902439024390244,
+   "hi": -0.04878048780487805,
+   "a_only": 3,
+   "b_only": 12
+  },
+  "L3 probabilistic-deterministic": {
+   "n": 41,
+   "diff": -0.024390243902439025,
+   "lo": -0.1951219512195122,
+   "hi": 0.14634146341463414,
+   "a_only": 5,
+   "b_only": 6
+  }
+ },
+ "strict": {
+  "L0 deterministic": {
+   "k": 34,
+   "n": 41,
+   "p": 0.8292682926829268,
+   "lo": 0.6873709004537024,
+   "hi": 0.914748560047261
+  },
+  "L0 probabilistic": {
+   "k": 37,
+   "n": 41,
+   "p": 0.9024390243902439,
+   "lo": 0.7745202448096945,
+   "hi": 0.9614035402470386
+  },
+  "L0 learned": {
+   "k": 34,
+   "n": 41,
+   "p": 0.8292682926829268,
+   "lo": 0.6873709004537024,
+   "hi": 0.914748560047261
+  },
+  "L0 learned-deterministic": {
+   "n": 41,
+   "diff": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "a_only": 0,
+   "b_only": 0
+  },
+  "L0 learned-probabilistic": {
+   "n": 41,
+   "diff": -0.07317073170731707,
+   "lo": -0.1951219512195122,
+   "hi": 0.04878048780487805,
+   "a_only": 2,
+   "b_only": 5
+  },
+  "L0 probabilistic-deterministic": {
+   "n": 41,
+   "diff": 0.07317073170731707,
+   "lo": -0.04878048780487805,
+   "hi": 0.1951219512195122,
+   "a_only": 5,
+   "b_only": 2
+  },
+  "L1 deterministic": {
+   "k": 30,
+   "n": 41,
+   "p": 0.7317073170731707,
+   "lo": 0.5806617472399707,
+   "hi": 0.8430519471866331
+  },
+  "L1 probabilistic": {
+   "k": 29,
+   "n": 41,
+   "p": 0.7073170731707317,
+   "lo": 0.5552024292386027,
+   "hi": 0.8239098236694112
+  },
+  "L1 learned": {
+   "k": 32,
+   "n": 41,
+   "p": 0.7804878048780488,
+   "lo": 0.6329469790176472,
+   "hi": 0.8799695984461366
+  },
+  "L1 learned-deterministic": {
+   "n": 41,
+   "diff": 0.04878048780487805,
+   "lo": -0.04878048780487805,
+   "hi": 0.14634146341463414,
+   "a_only": 3,
+   "b_only": 1
+  },
+  "L1 learned-probabilistic": {
+   "n": 41,
+   "diff": 0.07317073170731707,
+   "lo": -0.024390243902439025,
+   "hi": 0.1951219512195122,
+   "a_only": 4,
+   "b_only": 1
+  },
+  "L1 probabilistic-deterministic": {
+   "n": 41,
+   "diff": -0.024390243902439025,
+   "lo": -0.14634146341463414,
+   "hi": 0.07317073170731707,
+   "a_only": 2,
+   "b_only": 3
+  },
+  "L2 deterministic": {
+   "k": 5,
+   "n": 41,
+   "p": 0.12195121951219512,
+   "lo": 0.053232579973408245,
+   "hi": 0.25544507648844866
+  },
+  "L2 probabilistic": {
+   "k": 6,
+   "n": 41,
+   "p": 0.14634146341463414,
+   "lo": 0.0688415452945541,
+   "hi": 0.2844375526858926
+  },
+  "L2 learned": {
+   "k": 3,
+   "n": 41,
+   "p": 0.07317073170731707,
+   "lo": 0.025197373252564145,
+   "hi": 0.19427740017211292
+  },
+  "L2 learned-deterministic": {
+   "n": 41,
+   "diff": -0.04878048780487805,
+   "lo": -0.14634146341463414,
+   "hi": 0.04878048780487805,
+   "a_only": 1,
+   "b_only": 3
+  },
+  "L2 learned-probabilistic": {
+   "n": 41,
+   "diff": -0.07317073170731707,
+   "lo": -0.17073170731707318,
+   "hi": 0.024390243902439025,
+   "a_only": 1,
+   "b_only": 4
+  },
+  "L2 probabilistic-deterministic": {
+   "n": 41,
+   "diff": 0.024390243902439025,
+   "lo": -0.04878048780487805,
+   "hi": 0.0975609756097561,
+   "a_only": 2,
+   "b_only": 1
+  },
+  "L3 deterministic": {
+   "k": 4,
+   "n": 41,
+   "p": 0.0975609756097561,
+   "lo": 0.0385964597529614,
+   "hi": 0.22547975519030555
+  },
+  "L3 probabilistic": {
+   "k": 3,
+   "n": 41,
+   "p": 0.07317073170731707,
+   "lo": 0.025197373252564145,
+   "hi": 0.19427740017211292
+  },
+  "L3 learned": {
+   "k": 5,
+   "n": 41,
+   "p": 0.12195121951219512,
+   "lo": 0.053232579973408245,
+   "hi": 0.25544507648844866
+  },
+  "L3 learned-deterministic": {
+   "n": 41,
+   "diff": 0.024390243902439025,
+   "lo": -0.12195121951219512,
+   "hi": 0.17073170731707318,
+   "a_only": 5,
+   "b_only": 4
+  },
+  "L3 learned-probabilistic": {
+   "n": 41,
+   "diff": 0.04878048780487805,
+   "lo": -0.07317073170731707,
+   "hi": 0.17073170731707318,
+   "a_only": 5,
+   "b_only": 3
+  },
+  "L3 probabilistic-deterministic": {
+   "n": 41,
+   "diff": -0.024390243902439025,
+   "lo": -0.14634146341463414,
+   "hi": 0.07317073170731707,
+   "a_only": 2,
+   "b_only": 3
+  }
+ },
+ "qwen_roles": {
+  "L2": {
+   "target": [
+    7,
+    7
+   ],
+   "distractor": [
+    43,
+    35
+   ]
+  },
+  "L3": {
+   "target": [
+    4,
+    4
+   ],
+   "distractor": [
+    50,
+    36
+   ]
+  }
+ },
+ "tracked": {
+  "L2 deterministic": {
+   "no approach": 8,
+   "toolbox": 29,
+   "distractor": 2,
+   "target": 2
+  },
+  "L2 probabilistic": {
+   "no approach": 21,
+   "toolbox": 18,
+   "target": 2
+  },
+  "L2 learned": {
+   "distractor": 33,
+   "target": 8
+  },
+  "L3 deterministic": {
+   "no approach": 11,
+   "toolbox": 27,
+   "distractor": 1,
+   "target": 2
+  },
+  "L3 probabilistic": {
+   "no approach": 30,
+   "toolbox": 11
+  },
+  "L3 learned": {
+   "distractor": 36,
+   "target": 4,
+   "no approach": 1
+  }
+ },
+ "pred_inside": 8,
+ "pred_total": 12,
+ "learned": {
+  "L0": [
+   0,
+   0,
+   1,
+   0,
+   41
+  ],
+  "L1": [
+   0,
+   0,
+   199,
+   1947,
+   41
+  ],
+  "L2": [
+   50,
+   42,
+   10,
+   0,
+   41
+  ],
+  "L3": [
+   54,
+   40,
+   24,
+   12,
+   41
+  ]
+ }
+}

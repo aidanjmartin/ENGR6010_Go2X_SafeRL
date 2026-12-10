@@ -1,0 +1,28 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Simulation: paired differences in success between methods on the same scenes, with 95\% bootstrap intervals over rooms (2,000 resamples). Source: \texttt{tables/paired.md}.}
+\label{tab:paired}
+\begin{tabular}{llrlrr}
+\toprule
+\textbf{level} & \textbf{comparison} & \textbf{scenes} & \textbf{difference {[}95\% CI{]}} & \textbf{only first} & \textbf{only second} \\
+\midrule
+L0 & learned minus deterministic & 152 & +0.000 {[}+0.000, +0.000{]} & 0 & 0 \\
+L0 & learned minus probabilistic & 152 & -0.026 {[}-0.079, +0.020{]} & 5 & 9 \\
+L0 & probabilistic minus deterministic & 152 & +0.026 {[}-0.020, +0.079{]} & 9 & 5 \\
+\addlinespace[2pt]
+L1 & learned minus deterministic & 152 & -0.013 {[}-0.072, +0.059{]} & 7 & 9 \\
+L1 & learned minus probabilistic & 152 & +0.053 {[}-0.020, +0.132{]} & 16 & 8 \\
+L1 & probabilistic minus deterministic & 152 & -0.066 {[}-0.125, -0.013{]} & 3 & 13 \\
+\addlinespace[2pt]
+L2 & learned minus deterministic & 152 & -0.270 {[}-0.368, -0.171{]} & 6 & 47 \\
+L2 & learned minus probabilistic & 152 & -0.257 {[}-0.355, -0.164{]} & 6 & 45 \\
+L2 & probabilistic minus deterministic & 152 & -0.013 {[}-0.072, +0.053{]} & 11 & 13 \\
+\addlinespace[2pt]
+L3 & learned minus deterministic & 190 & -0.289 {[}-0.390, -0.184{]} & 8 & 63 \\
+L3 & learned minus probabilistic & 190 & -0.305 {[}-0.411, -0.200{]} & 9 & 67 \\
+L3 & probabilistic minus deterministic & 190 & +0.016 {[}-0.058, +0.084{]} & 18 & 15 \\
+\bottomrule
+\end{tabular}
+\end{table*}

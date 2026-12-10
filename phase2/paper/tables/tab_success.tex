@@ -1,0 +1,28 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Simulation: success (front of the dog within 0.65 m of the target), failure kinds as fractions of the episodes, successes in which the method itself stopped at the chair (claimed and right), and median time and decisions of the successes. 38 held-out rooms; 152 scenes per method at L0 to L2 and 190 at L3 (seeds 0 to 3, and seed 4 at L3). Source: \texttt{tables/success.md}.}
+\label{tab:success}
+\begin{tabular}{llrlrrrrr}
+\toprule
+\textbf{level} & \textbf{method} & \textbf{n} & \textbf{success {[}95\% CI{]}} & \textbf{wrong target} & \textbf{search failure} & \textbf{claimed and right} & \textbf{median time, s} & \textbf{median decisions} \\
+\midrule
+L0 & \mdet{} & 152 & 0.92 {[}0.87, 0.95{]} & 0.00 & 0.08 & 138 of 140 & 6.2 & 1 \\
+L0 & \mpro{} & 152 & 0.95 {[}0.90, 0.97{]} & 0.00 & 0.05 & 144 of 144 & 7.4 & 3 \\
+L0 & \mlea{} & 152 & 0.92 {[}0.87, 0.95{]} & 0.00 & 0.08 & 138 of 140 & 6.5 & 1 \\
+\addlinespace[2pt]
+L1 & \mdet{} & 152 & 0.81 {[}0.74, 0.86{]} & 0.00 & 0.19 & 123 of 123 & 20.2 & 9 \\
+L1 & \mpro{} & 152 & 0.74 {[}0.67, 0.81{]} & 0.02 & 0.24 & 105 of 113 & 41.0 & 22 \\
+L1 & \mlea{} & 152 & 0.80 {[}0.73, 0.85{]} & 0.00 & 0.20 & 121 of 121 & 8.2 & 3 \\
+\addlinespace[2pt]
+L2 & \mdet{} & 152 & 0.39 {[}0.31, 0.47{]} & 0.22 & 0.39 & 21 of 59 & 18.1 & 9 \\
+L2 & \mpro{} & 152 & 0.38 {[}0.30, 0.45{]} & 0.24 & 0.39 & 18 of 57 & 36.9 & 20 \\
+L2 & \mlea{} & 152 & 0.12 {[}0.08, 0.18{]} & 0.69 & 0.19 & 15 of 18 & 7.0 & 2 \\
+\addlinespace[2pt]
+L3 & \mdet{} & 190 & 0.40 {[}0.33, 0.47{]} & 0.22 & 0.38 & 16 of 76 & 18.2 & 9 \\
+L3 & \mpro{} & 190 & 0.42 {[}0.35, 0.49{]} & 0.18 & 0.41 & 16 of 79 & 63.1 & 40 \\
+L3 & \mlea{} & 190 & 0.11 {[}0.07, 0.16{]} & 0.77 & 0.12 & 14 of 21 & 8.0 & 2 \\
+\bottomrule
+\end{tabular}
+\end{table*}

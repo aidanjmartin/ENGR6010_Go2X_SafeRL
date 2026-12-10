@@ -1,0 +1,26 @@
+{
+ "width_px": 1280,
+ "pairs": 197,
+ "recordings": 2,
+ "f_px": {
+  "q1": 753.5,
+  "median": 836.0,
+  "q3": 940.3
+ },
+ "hfov_deg": {
+  "median": 74.9,
+  "from_q3": 68.5,
+  "from_q1": 80.7
+ },
+ "per_recording": {
+  "20261206T011405Z_record": {
+   "pairs": 116,
+   "f_px_median": 842.5
+  },
+  "20261206T013716Z_record": {
+   "pairs": 81,
+   "f_px_median": 829.0
+  }
+ },
+ "method": "median horizontal Lucas-Kanade shift in the middle half of the image over the odometry yaw change, frame pairs turning at least 0.3 rad/s, under 0.08 m/s, steady rate"
+}

@@ -1,0 +1,46 @@
+{
+ "video": "/home/electronics/robot-team-data/vla_room/20261208T204028Z_vla_room/record/camera.mp4",
+ "frame_shape": [
+  720,
+  1280,
+  3
+ ],
+ "owl_per_frame": {
+  "median_ms": 331.2,
+  "p90_ms": 361.9,
+  "max_ms": 401.2,
+  "n": 20
+ },
+ "subgoal_request": {
+  "median_ms": 135.4,
+  "p90_ms": 152.6,
+  "max_ms": 160.7,
+  "n": 20
+ },
+ "subgoal_server": {
+  "median_ms": 134.9,
+  "p90_ms": 152.0,
+  "max_ms": 160.3,
+  "n": 20
+ },
+ "qwen_request": {
+  "median_ms": 123.8,
+  "p90_ms": 185.0,
+  "max_ms": 210.4,
+  "n": 20
+ },
+ "qwen_server": {
+  "median_ms": 123.1,
+  "p90_ms": 184.4,
+  "max_ms": 209.7,
+  "n": 20
+ },
+ "gpu_processes": [
+  "1027213, /home/electronics/venvs/vla/bin/python, 1134 MiB",
+  "1235232, /home/electronics/venvs/dreamer/bin/python, 3614 MiB",
+  "1243632, /home/electronics/venvs/vla/bin/python, 5256 MiB",
+  "1251157, .venv/bin/python, 2708 MiB"
+ ],
+ "gpu_used_total": "14108 MiB, 20475 MiB",
+ "time": "2026-12-09 09:33:03"
+}

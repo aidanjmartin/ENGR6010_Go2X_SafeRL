@@ -1,0 +1,307 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{cite}
+
+% One color and one marker per method, as in every figure (Okabe-Ito colors; markers keep grayscale prints readable)
+\definecolor{cdet}{HTML}{0072B2}
+\definecolor{cpro}{HTML}{E69F00}
+\definecolor{clea}{HTML}{009E73}
+\DeclareRobustCommand{\gdet}{\tikz[baseline=-0.55ex]\filldraw[fill=cdet,draw=black,line width=0.2pt] (-0.55ex,-0.55ex) rectangle (0.55ex,0.55ex);}
+\DeclareRobustCommand{\gpro}{\tikz[baseline=-0.55ex]\filldraw[fill=cpro,draw=black,line width=0.2pt] (0,0) circle (0.62ex);}
+\DeclareRobustCommand{\glea}{\tikz[baseline=-0.55ex]\filldraw[fill=clea,draw=black,line width=0.2pt] (-0.7ex,-0.55ex)--(0.7ex,-0.55ex)--(0,0.7ex)--cycle;}
+\newcommand{\mdet}{\gdet\,deterministic}
+\newcommand{\mpro}{\gpro\,probabilistic}
+\newcommand{\mlea}{\glea\,learned}
+
+\begin{document}
+
+\title{Finding a Named Object with a Legged Robot:\\ Deterministic, Probabilistic and Learned Search under Occlusion, Look-Alikes and Relational Goals}
+
+\author{\IEEEauthorblockN{Aidan J. Martin}
+\IEEEauthorblockA{Department of Engineering Technology\\
+Middle Tennessee State University\\
+Murfreesboro, Tennessee, USA}}
+
+\maketitle
+
+\begin{abstract}
+A robot that must find ``the blue chair next to the red toolbox'' has to search a room, tell the target apart from objects that look like it, and read a spatial relation. This paper compares three families of search methods for that task on a Unitree Go2 X quadruped robot: a deterministic scan with fixed viewpoints, a probabilistic search over a belief map, and a learned method that combines a SmolVLA subgoal model with a Qwen3-VL-2B yes-or-no check. All three use the OWLv2 open-vocabulary detector and share one approach-and-stop controller, and one decision code runs in simulation and on the real dog. In a paired simulation study on 38 held-out rooms of a university building (1,938 episodes), the methods tie on easy and hidden targets (success 0.92 to 0.95 and 0.74 to 0.81), but with look-alike chairs and a relational goal the learned method falls to 0.11 against 0.40 and 0.42 (paired difference $-0.29$, 95\% interval $[-0.39,-0.18]$), because the vision-language check answers ``yes'' for 172 of 218 distractor chairs. No method reads the relation: the deterministic and probabilistic methods succeed mostly by approaching the toolbox that OWLv2 boxes for the whole phrase. In 25 real runs in a building lounge, started by a typed instruction and scored from the dog's own camera and LiDAR, the deterministic method succeeded in 4 of 10 runs, the probabilistic method in 1 of 9 and the learned method in 3 of 6; blocked approaches and wrong-target stops dominate the failures.
+\end{abstract}
+
+\begin{IEEEkeywords}
+object search, open-vocabulary detection, vision-language-action models, legged robots, belief-space planning
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+\subsection{Why find a named object}
+
+People describe the objects they want in words. A nurse asks a hospital robot to bring ``the wheelchair by the elevator''; a facilities manager sends an inspection robot to ``the fire extinguisher next to the stairwell door''; a visitor on a building tour asks to see ``the red chair in the atrium''; a person with low vision asks an assistive robot to find ``my gray backpack on the couch''. Each request names one object among many similar ones, and each names it partly by its appearance and partly by where it stands relative to something else. A delivery robot that brings the package to the wrong desk, or an inspection robot that photographs the wrong valve, has failed even if it drove perfectly. The task in this paper, finding a named object and stopping in front of it, is the step that all of these applications share: before a robot can hand over, inspect, photograph or guide, it has to be at the right object.
+
+This step is harder than it looks for three reasons. First, the object is often not in view when the request arrives, so the robot must decide where to look. Every look costs time, and a legged robot that turns in place to scan a room spends seconds per view. Second, buildings repeat their furniture: a lounge holds a dozen chairs of the same model, a lab holds identical stools, an office floor holds identical trash cans. A detector that recognizes ``a chair'' cannot by itself tell the requested chair from the others. Third, people disambiguate with relations (``next to'', ``behind'', ``on'') and attributes (``the one that fell over'', ``the one in the back''), and a relation only holds between two objects, so the robot must find both and judge how they stand. A method that handles one of these difficulties well may fail on another, which is why this paper raises them one at a time.
+
+The question this paper asks is practical: when the difficulty rises along these three axes, which kind of search method holds up, and why do the others fail? The answer matters for anyone deploying a mobile robot with today's off-the-shelf perception models, because each method family makes a different bet about where the hard part of the problem lies.
+
+\subsection{From a building tour to one room}
+
+This study grew out of a larger project in which a quadruped robot and a small drone work as a team in a simulated model of a campus building: a person types one sentence, the drone scouts ahead and pins objects with a detector, and the dog walks to the pin. In that earlier work the object search sat near the ceiling of what simulation can measure. Searching one room for one chair, the dog alone succeeded in 0.98 to 0.99 of the simulated missions, and even a plain deterministic room search reached 0.93. A comparison at that difficulty cannot separate methods: every method finds a lone, distinctive object in a small room, and the remaining failures come from geometry (a start pose against a wall) rather than from the search.
+
+Real buildings are not that kind. The rooms of the building in this study contain rows of identical chairs, tables that hide what stands behind them, and vending machines and cabinets that block whole corners. A request that works in the empty simulated room (``find the blue chair'') becomes ambiguous the moment a second blue chair enters it, and it becomes unanswerable from the door when the chair stands behind a table. This paper therefore keeps the room-scale task of the earlier work and raises its difficulty in steps, one factor at a time, until the methods separate. The factors are the ones that the applications above meet every day: occlusion, look-alike objects, and goals stated by a relation.
+
+\subsection{Three families of search methods}
+
+A \emph{deterministic} search fixes its behavior in advance: it visits a planned sequence of viewpoints, turns a full circle at each, and accepts the first detection that it can confirm. Coverage-style exploration has a long history in robotics; frontier-based exploration, which drives the robot to the boundary between mapped free space and unknown space, is a classic example \cite{yamauchi1997frontier}, and it is the method this paper's real-robot mapping step uses. A deterministic search is predictable, cheap to run, and easy to test, but it cannot reason about how likely the target is to be in each place, and it takes the first match it sees.
+
+A \emph{probabilistic} search keeps a belief, a probability distribution over where the target may be, and updates it with Bayes' rule after every look, using a sensor model that states how likely the detector is to see the target at each distance and how often it reports a false detection \cite{thrun2005probabilistic}. The robot then chooses the next viewpoint by a utility, here the expected probability of detecting the target per second of travel and turning, and it commits to a location (it ``pins'' the target) only when most of the belief mass sits in one small region. A probabilistic search spends its looks where they pay off and does not commit on one lucky detection, but its quality depends on the sensor model, and the belief update costs decisions: it takes several views to concentrate the mass.
+
+A \emph{learned} search hands some of these choices to models trained on data. Two kinds of large models now offer this. Vision-language-action (VLA) models map a camera image and a text instruction directly to robot actions; RT-2 showed that a vision-language model fine-tuned on robot data can output actions as tokens and transfer web knowledge to control \cite{zitkovich2023rt2}, OpenVLA released a 7-billion-parameter open model trained on many robot datasets \cite{kim2024openvla}, and SmolVLA showed that a model with about 450 million parameters, trained only on community datasets, can run on consumer hardware \cite{shukor2025smolvla}. Vision-language models (VLMs) such as Qwen3-VL answer questions about images in natural language \cite{bai2025qwen3vl}, which makes them natural candidates for checking a relation: shown the candidate chair, the model is asked whether this is the chair next to the toolbox. A learned search can, in principle, pick up regularities that a hand-written rule misses (chairs stand near tables, toolboxes sit on floors) and can read relations that a detector cannot. In practice, its behavior is hard to predict outside its training data, and a model that answers questions fluently may still answer them wrongly.
+
+\subsection{Open-vocabulary detection}
+
+All three methods in this study see the world through one detector. Classical object detectors recognize a fixed list of classes. Open-vocabulary detectors accept any text query: CLIP learned a shared embedding of images and text from hundreds of millions of image-caption pairs \cite{radford2021clip}, and the OWL family of detectors builds on such encoders to place boxes for free-text queries. OWLv2 scales this training with self-training on web images and reaches much higher accuracy on rare classes \cite{minderer2023owlv2}. For a robot this flexibility is what makes a spoken instruction usable: the phrase ``blue chair'' becomes a query without any retraining.
+
+Open-vocabulary detectors, however, score how well a box matches a phrase as a whole; they do not parse it. Given ``a blue chair next to the red toolbox'', a detector may box the red toolbox, because the phrase mentions it and it is the most distinctive object in view. This study measures that effect directly, and it turns out to drive the results at the hardest levels. Text length is also bounded: OWLv2's text encoder accepts 16 tokens, and one real run in this study stopped because a typed instruction was longer than that.
+
+\subsection{Object-goal navigation}
+
+The task belongs to object-goal navigation, in which an agent must reach an instance of a named object category in an unseen environment. Learned modular methods build a semantic map and pick long-term goals with a trained policy; SemExp won the 2020 Habitat object-goal challenge this way \cite{chaplot2020semexp}. Zero-shot methods avoid navigation training altogether. CLIP on Wheels combines a CLIP-based localizer with classical exploration and introduced the Pasture benchmark, whose instructions name uncommon objects, describe objects by spatial and appearance attributes, and hide objects behind others \cite{gadre2023cows}; the authors report that their baselines often struggle to use the language descriptions. VLFM scores frontiers with a vision-language model's similarity to the target text and ran on a real legged robot in an office building \cite{yokoyama2024vlfm}. These works mostly measure whether the robot reaches any instance of a category. This paper instead asks whether it reaches the \emph{one} instance that the instruction names when look-alikes stand nearby, and it separates the two ways a search can fail: never finding a candidate (a search failure) and confidently stopping at the wrong one (a wrong-target failure).
+
+\subsection{Why look-alikes and relations are hard}
+
+A look-alike distractor defeats any method that accepts the first good detection, because the detector's score does not distinguish two chairs of the same model. Confirmation over several frames does not help either: a real chair is confirmed as reliably as the target. Only information outside the chair itself, its neighbors, can separate them, which is exactly what a relation provides. Reading a relation requires three things: detecting the reference object, associating it with the right candidate, and judging the spatial predicate from the robot's viewpoint. Each step can fail. The reference object may be out of view when the candidate is seen; the predicate ``next to'' has no crisp boundary; and the judging model may answer from its prior instead of the image. A small VLM shown one chair and asked ``is this the blue chair next to the red toolbox?'' may simply say yes. This paper measures how often it does.
+
+\subsection{The gap between simulation and a real legged robot}
+
+A legged robot changes the cost of every decision. The Go2 X in this study walks at most 0.3~m/s under the safety limits used here, turns in place, and stops whenever its LiDAR sees an obstacle closer than 0.35~m ahead. A full turn to look around takes several seconds, and each OWLv2 frame takes about a third of a second on the lab computer's GPU (Table~\ref{tab:latency}), so a method that looks often pays in time, and a method that walks often pays in odometry error: over long corridor walks the dog's odometry read distances about 10\% short. The camera sees 74.9 degrees horizontally from about 0.35~m above the floor, low enough that a chair seat or a table top fills the view at close range and hides what stands behind it. The robot talks to the lab computer over its own Wi-Fi hotspot, through a link that accepts one client at a time. None of these constraints changes what the methods decide, but each changes how a decision turns into motion, and some of them, such as stopping in front of an object that stands between the robot and its target, decide the outcome of a run on their own.
+
+Simulation can model some of these effects and not others. The project's simulation uses a motion model fitted to the real dog, a simulated LiDAR, and the real detector and models on rendered images, and it charges each model call its measured time. It cannot reproduce the visual variety of a real lounge, the exact way a chair's legs appear to a LiDAR, or the variety of instructions a person types. The study therefore reports the simulation as the controlled comparison, with hundreds of paired scenes per level, and the real runs as a check of whether the same mechanisms appear on hardware, reported as counts.
+
+\subsection{Measuring the comparison fairly}
+
+Three choices in the study's design aim to make the comparison fair and its numbers trustworthy. First, every method meets exactly the same scenes, so each scene contributes a paired outcome and the comparison does not depend on which method happened to draw easier rooms. Differences are reported with intervals from a bootstrap over rooms \cite{efron1979bootstrap}, which treats rooms, not individual episodes, as the independent units, and success rates carry Wilson score intervals \cite{wilson1927}, which behave well near 0 and 1. Second, the rooms are held out: the learned model never trained on any of them, and the levels, limits and success rule were fixed before the first study episode. Third, the predicted success of each method at each level was written down before any study episode ran. A comparison of predictions with results guards against reading the results as what was expected all along, and here the predictions were wrong in instructive ways.
+
+The study also separates two notions of success. The main rule counts any stop with the robot's front within 0.65~m of the target. A \emph{strict} success additionally requires that the method itself ended by declaring that it had stopped at the target. The distinction matters at the hard levels, where a method can end near the target for the wrong reason, for example because it approached a neighboring object and was blocked there.
+
+\subsection{Research questions}
+
+The study asks three questions. \emph{RQ1:} As the search gets harder through occlusion, look-alike objects and relational goals, how does the success of a deterministic, a probabilistic and a learned search change, and does their order change? \emph{RQ2:} When a method fails, does it fail by never committing (a search failure) or by committing to the wrong object (a wrong-target failure), and which object does it approach? \emph{RQ3:} Do the mechanisms seen in simulation appear on a real quadruped robot in a furnished room, with instructions typed freely by a person and scoring from the robot's own sensors?
+
+\subsection{What this course work used}
+
+The study draws on the main topics of the course. \emph{Object detection}: OWLv2 is the perception front end of every method, and its behavior on compound phrases explains the hardest results. \emph{Transformer models}: OWLv2, SmolVLA and Qwen3-VL are all transformer networks, the first an encoder for images and text, the second a vision-language backbone with an action expert trained by flow matching, the third a multimodal language model. \emph{Neural networks and their training}: the learned method's subgoal model was fine-tuned from public weights on data generated in simulation, with a frozen vision encoder. \emph{Simulation training and evaluation}: the subgoal model learned in a simulation of the campus building, and the comparison itself runs in that simulation, on rooms the model never saw, with the same decision code that drives the real robot.
+
+\subsection{Approach and contributions}
+
+The study defines four difficulty levels in the same rooms: an easy level with one visible chair (L0), a hidden chair (L1), look-alike chairs with a relational goal (L2), and both together (L3). It runs every method on the same scenes (a paired design), writes its predictions down before the first episode, and keeps the analysis fixed. It then takes the same code to a real Go2 X in a building lounge, where the dog maps the area itself, the props are placed freely, and the scoring uses only the dog's own sensors. The contributions are:
+\begin{itemize}
+\item A paired comparison of a deterministic, a probabilistic and a learned object search on 38 held-out rooms at four difficulty levels, with failure kinds, strict success and the object each method approached at the end (1,938 episodes).
+\item A measured explanation of the hardest levels: a small VLM check accepts most look-alikes, and the non-learned methods reach the target by approaching the reference object that the detector boxes for the whole phrase.
+\item One decision code for simulation and a real quadruped, a self-mapping trial program that needs only a typed instruction, and 25 real runs reported as counts with their run folders.
+\end{itemize}
+
+Section~\ref{sec:problem} states the problem, Section~\ref{sec:methods} the methods and the training of the learned model, Section~\ref{sec:setup} the simulation and the real setup, Section~\ref{sec:results} the results, and Section~\ref{sec:discussion} what they mean.
+
+\section{Problem Formulation}\label{sec:problem}
+
+\textbf{Scene.} A room $\mathcal{R}\subset\mathbb{R}^2$ holds a set of objects $\mathcal{O}=\{o_1,\dots,o_K\}$, each with a class, a color and a footprint centered at $p_k\in\mathcal{R}$. One object $o^\star$ is the target. The robot starts at pose $x_0=(p_0,\psi_0)$ just inside the room, facing in.
+
+\textbf{Instruction.} A text $\ell$ names the target by class and color (``the blue chair'') and, at L2 and L3, by a relation to a reference object $o^r$ (``the blue chair next to the red toolbox''). In the scenes, ``next to'' means the target's center lies within 0.6~m of the reference object's nearest edge, while the look-alikes stand at least 1.5~m from it.
+
+\textbf{Sensing.} The robot carries one forward camera with a 74.9~degree horizontal field of view about 0.35~m above the floor, and a LiDAR whose points between 0.2 and 0.8~m above the floor mark obstacles. Odometry gives the pose $x_t$.
+
+\textbf{Actions.} A method acts through mid-level \emph{decisions}: a 30~degree turn in place, a turn to a heading, a walk to a point, or one closed-loop approach to a detected box. The shared low level walks at most 0.3~m/s and stops when the LiDAR clearance ahead falls below 0.35~m.
+
+\textbf{Success.} An episode ends when the method stops, at 240~s, or at 60 decisions. It succeeds when the front of the robot ends within 0.65~m of the target's footprint:
+\begin{equation}
+\mathrm{success} \iff d\big(f(x_T),\,o^\star\big)\le 0.65\ \mathrm{m},
+\end{equation}
+where $f(x_T)$ is the body front at the final pose. A stop after the method claims arrival while the target is farther is a \emph{wrong-target} failure; every other failure is a \emph{search failure}. A \emph{strict success} is a success in which the method itself ended with ``stopped at the chair'' (the main rule also counts, for example, a stop blocked by the toolbox within 0.65~m of the target).
+
+\section{Methods}\label{sec:methods}
+
+Fig.~\ref{fig:pipeline} shows the three methods. They share the OWLv2 detector \cite{minderer2023owlv2}, the approach that steers on a box and stops at the LiDAR clearance, and the safety layer; they differ in where they look, what they ask the detector, and which detection they accept.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figs/fig_pipeline.png}
+\caption{The three methods share the input, the OWLv2 detector, the approach and the robot interface, and differ in the search layer. Colors and hatching match every other figure: \mdet{} (blue, hatched, squares), \mpro{} (orange, dotted, circles), \mlea{} (green, cross-hatched, triangles).}
+\label{fig:pipeline}
+\end{figure*}
+
+\subsection{Deterministic scan}
+
+The deterministic method visits scan points at 1.5~m and 3.0~m along the start heading. At the start and at each scan point it turns a full circle in 12 steps of 30 degrees and runs OWLv2 on a fresh frame after each step, with the whole object phrase as the query. A detection is \emph{confirmed} when the next fresh frame, taken without moving, also contains a detection within 15 degrees of the first. The first confirmed detection is the target: the method approaches it. A chair lost during the approach starts another full turn where the robot stands; after the last scan point the search ends.
+
+\subsection{Probabilistic belief search}
+
+The probabilistic method keeps a belief $b_t(p)$ over the target's position on a grid covering the search area, initially uniform. After each look from pose $x_t$ with detection set $z_t$, it applies Bayes' rule with the OWLv2 sensor model measured earlier in the project:
+\begin{equation}
+b_{t+1}(p)\ \propto\ P(z_t\mid p, x_t)\, b_t(p),
+\end{equation}
+on 0.2~m cells. The sensor model gives the measured detection rate $P_D(r)$ by distance $r$ and the bearing and pixel noise of a box. A look without a detection multiplies the probability of every cell in view with a free LiDAR line of sight by $1-P_D(r)$; a detection raises the cells around the position it implies, from the box bearing and the LiDAR range (or the box height when the LiDAR has no return). Cells outside the view keep their probability. The next viewpoint $v$, chosen from a 1~m lattice, maximizes the expected probability of detection per second,
+\begin{equation}
+U(v)=\frac{\sum_p b_t(p)\,P_D\big(r(v,p)\big)\,\mathbb{1}[p\in\mathrm{FOV}(v)]}{\tau_{\mathrm{walk}}(x_t,v)+\tau_{\mathrm{turn}}},
+\end{equation}
+and the method turns a full circle there. When at least 0.9 of the belief lies within 0.6~m of one point, that point is the \emph{pin}: the method walks to 1.2~m from it, faces it, and approaches the detected box nearest the pin's bearing. The query is the whole object phrase, as for the deterministic method.
+
+\subsection{Learned method}
+
+The learned method replaces the choice of viewpoint and the check of the relation with trained models. A subgoal policy $\pi_\theta(g\mid I_t, M_t, \ell)$ takes the camera image $I_t$ (center-cropped to 4:3 and resized to 320 by 240 pixels), a 320 by 240 top-down memory image $M_t$ drawn from the LiDAR map with the robot's path and covered area, and a task text, and outputs a subgoal pose $g$ and a ``found'' score. The subgoal is \emph{grounded}: it snaps to the nearest of the coverage candidates (viewpoints that would cover unseen floor), which did slightly better on the training rooms. When four subgoals in a row add less than 1\% coverage, the method falls back to the coverage order. The OWLv2 query is ``a blue chair''. A candidate confirmed by two detections in a row is, at L2 and L3, shown to Qwen3-VL-2B \cite{bai2025qwen3vl} with its box drawn in, together with the question ``Look at the chair inside the green rectangle. Is this the blue chair next to the red toolbox? Answer yes or no.'' (greedy decoding) The method approaches a candidate that receives ``yes'' and continues the search otherwise; at L0 and L1 it skips the check.
+
+\textbf{Training the subgoal model.} The subgoal policy is SmolVLA \cite{shukor2025smolvla}, a 450-million-parameter VLA model: a vision-language backbone and an action expert trained by flow matching. Fine-tuning started from the public \texttt{lerobot/smolvla\_base} weights. The data came from the Gazebo simulation of the campus building (Section~\ref{sec:setup}): a scripted coverage expert searched 29 training rooms on floors 1 and 2 and produced 2,320 episodes with 12,053 decision frames, each pairing the expert's next viewpoint with the rendered camera image and the memory image; 3 further rooms served for validation, and no room of the test set appears in training. Training ran 6,000 steps with batch size 32 on the lab computer's GPU, with the vision encoder frozen and only the action expert updated (learning rate $10^{-4}$ after 1,000 warm-up steps, cosine decay). The checkpoint at step 4,000 was chosen on the validation rooms, where it found the chair without the fallback in 44 of 45 episodes. An earlier step of the project trained the same model as a mid-level policy that outputs motion primitives directly, on 837 expert episodes; that policy stayed below the scripted search in simulation and is reported only as earlier hardware evidence (Table~\ref{tab:dec8}). The subgoal model was not retrained for this study. Its training images were rendered with a 90 degree view and memories drawn from the true floor plan, so the real camera's 74.9 degree view and the LiDAR memory are unfamiliar input; the coverage fallback covers for that.
+
+\section{Experimental Setup}\label{sec:setup}
+
+\subsection{Simulation}
+
+The simulation reuses the project's model of a three-floor campus building (AEB): Gazebo \cite{koenig2004gazebo} renders of the three floor models for the camera, a fitted Go2 X motion model with measured velocity lags, a simulated LiDAR, and the real OWLv2, SmolVLA and Qwen3-VL models on the rendered frames. The decision code is the one that drives the real robot (\texttt{phase2/real\_dog\_search.py}); only the robot interface changes. The simulated clock advances by each model's measured time, so slow models cost simulated seconds as they would on the dog.
+
+\textbf{Rooms and scenes.} The test set is the 41 held-out rooms of the project's split (33 on floor 3, 4 each on floors 1 and 2); three rooms leave less than 1.2~m of free floor ahead of the start and are excluded for every method, leaving 38. A scene generator places, per room, seed and level, the target chair, look-alike blue chairs, a red toolbox, and occluders (cabinets and closed tables). At L0 the single chair is visible from the start; at L1 it is hidden; at L2 three blue chairs and the toolbox stand in the room, with the target next to the toolbox; at L3 the target and toolbox are hidden and a distractor is visible. Each method meets exactly the same scenes. Seeds 0 to 3 cover all four levels (152 scenes per method and level) and seed 4 adds L3 (190 scenes at L3).
+
+\textbf{Statistics and predictions.} Success rates carry Wilson 95\% intervals \cite{wilson1927}. Differences between methods are paired by scene, with 95\% intervals from 2,000 bootstrap resamples of rooms \cite{efron1979bootstrap}, all seeds of a room together. The predicted success of every method at every level was written down before the first study episode and is compared with the results in Table~\ref{tab:pred}.
+
+\subsection{Real robot}
+
+The real robot is a Unitree Go2 X quadruped \cite{unitree2023go2} with its front camera (1280 by 720 pixels, 74.9 degree view) and its 4D LiDAR. The lab computer runs all models on one GPU and talks to the dog over the dog's own Wi-Fi hotspot through WebRTC; the dog accepts one client at a time. Table~\ref{tab:latency} gives the model latencies.
+
+\textbf{Trial program.} A run starts with one command; the program asks only for the instruction, and typing it starts the run. With the \texttt{--map} option the dog first explores by itself: it turns a full circle, walks to the most informative frontier of its LiDAR occupancy grid \cite{yamauchi1997frontier} (at most five stops or 180~s), turns again, walks its route back to the start, and faces the start heading. The search area for the probabilistic and learned methods is then the box spanning the 5th to 95th percentile of the free floor connected to the start, at least 0.8~m ahead. During the map, OWLv2 boxes chairs, the toolbox, trash cans and tables for a held-out map that the methods never read. Later runs on the same arrangement reuse the last map. Any key stops the dog, and a person holds the Go2 remote within 2~m.
+
+\textbf{Arrangement and scoring.} The props (blue chairs, a red toolbox, a gray trash can, tables, and a chair laid on its side) stood freely in a lounge with a couch, tables and vending machines, and the person running the trials typed free-form instructions. Nobody measured the props by hand: the outcome of each run comes from the dog's own sensors, namely its last camera frame and its LiDAR clearance at the stop. A run succeeds when the named object is the object directly ahead of the dog in the last frame, within 0.65~m by the LiDAR. An automatic version of this check (OWLv2 on the last frame with held-out queries, ranged by the LiDAR) was tried and not used: at close range it labeled the toolbox's black lid as the gray trash can, and its labels changed with the set of competing queries. The labels, the frames and the reasons are in \texttt{real\_labels.csv} and each run folder.
+
+\section{Results}\label{sec:results}
+
+\subsection{Simulation: success by level}
+
+Fig.~\ref{fig:success} and Table~\ref{tab:success} give the main result. On the easy level all three methods sit near the ceiling (0.92, 0.95 and 0.92 for the deterministic, probabilistic and learned methods). Hiding the chair lowers all three similarly (0.81, 0.74, 0.80), and the learned method finds the hidden chair fastest: median 8.2~s against 20.2~s and 41.0~s (Fig.~\ref{fig:time}). The one clear difference at L1 is that the probabilistic method trails the deterministic one (paired difference $-0.07$, $[-0.12,-0.01]$, Table~\ref{tab:paired}), because 32 of its 36 L1 failures end at the 60-decision limit: a full turn costs 12 decisions.
+
+With look-alikes and a relation, the order changes. At L2 the deterministic and probabilistic methods reach 0.39 and 0.38 and the learned method 0.12; at L3, 0.40, 0.42 and 0.11. The paired difference, learned minus deterministic, is $-0.27$ $[-0.37,-0.17]$ at L2 and $-0.29$ $[-0.39,-0.18]$ at L3. L3 is no harder than L2 for the non-learned methods.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_success.png}
+\caption{Simulation: (a) success and (b) strict success by level, with 95\% Wilson intervals; 152 scenes per method at L0 to L2 and 190 at L3, 38 held-out rooms. Source: \texttt{summary.json}.}
+\label{fig:success}
+\end{figure*}
+
+\input{tables/tab_success.tex}
+\input{tables/tab_paired.tex}
+
+\subsection{Simulation: how the methods fail}
+
+The failure kinds explain the drop (Fig.~\ref{fig:failures}). The learned method's failures at L2 and L3 are mostly wrong-target stops (0.69 and 0.77 of all episodes), while the deterministic and probabilistic methods fail mostly by never committing (search failures 0.38 to 0.41). Table~\ref{tab:qwen} shows why the learned method commits wrongly: Qwen3-VL-2B answers ``yes'' for 116 of 142 distractor chairs at L2 and 172 of 218 at L3, nearly as often as for the target (32 of 34 and 19 of 19). The check rejects few look-alikes, so the learned method stops at the first blue chair it confirms. Fig.~\ref{fig:case} shows one such episode.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_failures.png}
+\caption{Simulation: (a) wrong-target stops and (b) search failures as fractions of the episodes, by level and method (same episodes as Fig.~\ref{fig:success}). Source: \texttt{tables/success.md}.}
+\label{fig:failures}
+\end{figure*}
+
+\input{tables/tab_qwen.tex}
+
+The non-learned methods do not read the relation either. Fig.~\ref{fig:approached} counts the object each method was approaching at the end of the episode. At L3 the deterministic method approached the toolbox in 142 of 190 episodes and the target in 8; the probabilistic method approached the toolbox in 58 and nothing in 131 (it ran out of decisions). OWLv2, given the whole phrase ``a blue chair next to the red toolbox'', boxes the red toolbox, and because the target stands within 0.6~m of it, a stop at the toolbox often lands within 0.65~m of the target. Counting only strict successes, the three methods are equal and low at L2 and L3: 0.08, 0.08 and 0.07 at L3 (Table~\ref{tab:strict}). In other words, the deterministic and probabilistic methods' advantage at the hard levels comes from a detector quirk that happens to align with the scene rule, not from reasoning about the relation.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_approached.png}
+\caption{Simulation: the object each method was approaching at the end of the episode (the scene object nearest the bearing of the last tracked box), at (a) L2 (152 episodes per method) and (b) L3 (190). Source: \texttt{summary.json} (\texttt{tracked}).}
+\label{fig:approached}
+\end{figure*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/case_f3_333_s0_L3_deterministic.png}\\[2pt]
+\includegraphics[width=\columnwidth]{figs/case_f3_333_s0_L3_learned.png}
+\caption{One L3 scene (room f3\_333, seed 0), two methods. Top, \mdet{}: OWLv2 boxes the red toolbox for the whole phrase, and the approach ends 0.37~m from the target after 14.5~s (success, reached through the toolbox). Bottom, \mlea{}: Qwen3-VL-2B answers ``yes'' for the visible distractor with no toolbox in view, and the method stops 1.07~m from the target at 5~s (wrong target).}
+\label{fig:case}
+\end{figure}
+
+\input{tables/tab_strict.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/fig_time.png}
+\caption{Simulation: median time to success by level and method (successful episodes of Table~\ref{tab:success}). Source: \texttt{tables/success.md}.}
+\label{fig:time}
+\end{figure}
+
+\subsection{Simulation: the decision limit and the predictions}
+
+The 60-decision limit ends most probabilistic failures, so the seed-0 L1 and L3 scenes ran again with only the 240~s limit (Table~\ref{tab:nodec}). Removing the limit helps only the probabilistic method (L3: $+0.11$, $[+0.03,+0.21]$) and does not change the order of the methods at any level. The deterministic and probabilistic methods repeated exactly in simulation; the learned method varied slightly, because its model calls advance the simulated clock by measured, variable time.
+
+None of the 12 predicted success rates falls inside its measured interval (Table~\ref{tab:pred}). The predictions expected the learned method to lead at L2 and L3 through the relation check, and they expected L1 to be harder for all three methods than it was. Both expectations failed in an informative way: the relation check is the weakest part of the learned method, and the toolbox approach carries the non-learned methods whether or not the toolbox is visible from the start.
+
+\input{tables/tab_nodec.tex}
+\input{tables/tab_pred.tex}
+\input{tables/tab_latency.tex}
+
+\subsection{Real robot}
+
+Earlier real runs on Dec 8 (Table~\ref{tab:dec8}) searched for one blue chair at the end of a corridor, with no look-alikes. They mostly tested the hardware path: 4 of the 16 runs failed to connect, the blocked deterministic runs stopped early at a doorway, on other chairs or on stale LiDAR points inside the dog's footprint (fixed afterward), and the three search successes stopped 0.46 to 0.49~m from the chair.
+
+\input{tables/tab_dec8.tex}
+
+The Dec 10 runs took place in a lounge between 21:37 and 22:46 UTC (Fig.~\ref{fig:realruns}). The first four used the fixed L2 instruction and a search area measured from the dog's LiDAR; the other 21 used the trial program, where the person running the trials typed free-form instructions, naming the props by class (``find the red box''), by attribute (``the chair that fell over'', ``the table in the back'') or by relation (``the chair next to the trash can''), and twice naming something that was not a prop (``the bathroom door'', and a typing error, ``the red chauir''). Two runs mapped the area first; each map took 89~s with one exploration stop, and the dog returned 0.25~m and 0.37~m from its start, within 3 degrees of the start heading.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_real_runs.png}
+\caption{Real runs on Dec 10, 2026. Left: the map the dog made by itself before run 222839Z (free floor, obstacles, its path, the search area, and the held-out object positions in red that the methods never read). Right: the last camera frame of one success and one failure per method, framed in the method's color, with the typed instruction.}
+\label{fig:realruns}
+\end{figure*}
+
+Table~\ref{tab:realmethod} and Fig.~\ref{fig:realoutcomes} give the outcomes as counts. The deterministic method succeeded in 4 of 10 runs, the probabilistic method in 1 of 9 and the learned method in 3 of 6. These counts are too small for rates or tests, and the instructions differ from run to run, so they describe what happened rather than rank the methods. Three patterns stand out. First, \emph{blocked approaches} are the most common failure (8 runs): the dog stopped at its 0.35~m clearance in front of an object between it and the target, such as the fallen chair, the couch's end or a column, and the shared approach has no way to go around. Second, the \emph{wrong-target} stops (4 runs) repeat the simulation's mechanism: asked for ``the chair next to the trash can'', the deterministic method stopped at the red toolbox, and asked for ``the gray trash can'', the probabilistic method stopped at a chair standing over the toolbox. Third, the probabilistic method used its decisions on turns, as in simulation: its two search failures ended at the 60-decision limit after 95~s and 119~s. Two runs failed to connect because the dog had not released its single WebRTC slot, and one run failed in software because the typed phrase exceeded OWLv2's 16-token text limit. Only two successes were strict: in most successes the dog stopped because its LiDAR clearance stop fired in front of the named object, not because the method declared arrival. Table~\ref{tab:realkind} splits the successes by instruction kind; the relation instructions succeeded in 2 of 7 started runs across the methods. Every run is listed in Table~\ref{tab:realruns}.
+
+\input{tables/tab_real_method.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/real_outcomes.png}
+\caption{Real runs on Dec 10, 2026: outcome counts by method (25 runs). Source: \texttt{run\_sheet.csv}.}
+\label{fig:realoutcomes}
+\end{figure}
+
+\input{tables/tab_real_kind.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/real_time.png}
+\caption{Real runs: run time against distance walked (LiDAR odometry), one marker per run that moved; filled markers are successes. Source: \texttt{run\_sheet.csv}.}
+\label{fig:realtime}
+\end{figure}
+
+\section{Discussion}\label{sec:discussion}
+
+\textbf{What the harder levels showed.} On easy and hidden targets the three method families perform alike, and the learned method is fastest. The differences appear only when look-alikes and a relation enter, and there the learned method loses most, not because it searches badly but because it commits on a check that rarely says no. A two-billion-parameter VLM, shown one chair and asked a leading yes-or-no question, answers from the question more than from the image. This is a property of how the check was posed as much as of the model: a question that names the reference object invites ``yes'' even when no toolbox is in the frame (Fig.~\ref{fig:case}).
+
+\textbf{Why no method reads the relation.} The detector scores a whole phrase, so the deterministic and probabilistic methods follow the most distinctive noun in it, and the learned method's detector query drops the relation by design and hands it to the VLM. None of the three methods represents the reference object and the candidate separately and tests the predicate. The non-learned methods' advantage at L2 and L3 is therefore real for this scene rule but fragile: on the real robot the same toolbox-following stopped at the toolbox when the requested chair stood elsewhere.
+
+\textbf{Real-world lessons.} The real runs add failure modes that simulation did not weigh: a legged robot that stops at 0.35~m clearance cannot reach an object behind another object, typed instructions vary freely and can exceed a model's input limit, and a single-client wireless link fails a run when the previous session has not been released. The self-mapping trial program worked as intended (two maps of 89~s, back within 0.37~m of the start), and scoring from the robot's own camera and LiDAR made the runs possible without manual measurement, at the price of a manual label per run.
+
+\textbf{Limits.} The simulation renders simple props on plain walls, its odometry is exact, and its detector frames arrive faster than on the real camera. One building provided all rooms. The real study has 25 runs with varied instructions and cannot support rates. The learned method's subgoal model met unfamiliar input (a narrower camera view and a LiDAR memory), and no prompt of the VLM check was tuned; the study kept every method as designed, so the comparison reflects these choices.
+
+\textbf{Next steps.} Three changes follow directly from the measurements: detect the reference object and the candidate with separate queries and test the relation geometrically from the LiDAR positions; replace the leading yes-or-no question with a contrastive one (show two candidates, ask which stands next to the toolbox), tuned on training rooms only; and give the approach a way around a blocking object, using the map the dog already builds. A drone that looks over the furniture could also supply the views the dog cannot get.
+
+\section{Conclusion}
+
+Three families of object search, deterministic, probabilistic and learned, perform alike on easy and hidden targets in a paired simulation study, and the learned method is fastest there. With look-alike objects and a relational goal, the learned method falls to about one success in nine because its vision-language check accepts most look-alikes, and the other two methods succeed mainly by approaching the reference object that the detector boxes for the whole phrase. No method reads the relation. On a real quadruped in a building lounge, with free-form typed instructions and scoring from the robot's own sensors, blocked approaches and wrong-target stops dominated the failures. Reading relations explicitly, and approaching around obstacles, are the two steps that the measurements point to.
+
+\section*{Data and Code}
+
+Code: \texttt{phase2/} of the project repository. Simulation results: \texttt{building\_sim/results/phase2/} (\texttt{summary.json}, \texttt{tables/}, one JSON per episode). Real runs: \texttt{run\_sheet.csv}, \texttt{real\_labels.csv} and the run folders; videos of runs that show people stay on the lab computer.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\input{tables/tab_real_runs.tex}
+
+\end{document}

@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Model latency on the lab computer's GPU on frames of a recorded real walk (Dec 8). Source: \texttt{latency.json}.}
+\label{tab:latency}
+\begin{tabular}{lrrr}
+\toprule
+\textbf{model call} & \textbf{median ms} & \textbf{p90 ms} & \textbf{calls} \\
+\midrule
+OWLv2, one 1280x720 frame & 331 & 362 & 20 \\
+\addlinespace[2pt]
+SmolVLA subgoal & 135 & 153 & 20 \\
+\addlinespace[2pt]
+Qwen3-VL-2B yes/no & 124 & 185 & 20 \\
+\bottomrule
+\end{tabular}
+\end{table}

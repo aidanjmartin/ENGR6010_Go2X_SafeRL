@@ -1,0 +1,62 @@
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Every real run on Dec 10, 2026, in order. Time: run time; m: distance walked (LiDAR odometry). Run folders: \texttt{\textasciitilde/robot-team-data/phase2/20261210T<UTC>Z\_*}.}
+\label{tab:realruns}
+\begin{tabular}{llp{4.9cm}llp{4.1cm}rr}
+\toprule
+\textbf{UTC} & \textbf{method} & \textbf{typed instruction} & \textbf{kind} & \textbf{outcome} & \textbf{stopped near} & \textbf{s} & \textbf{m} \\
+\midrule
+213712 & \mpro{} & Find the blue chair next to the red toolbox and stop in fr & relation & success & target chair (under its seat; toolbox behind) & 19.8 & 2.41 \\
+\addlinespace[2pt]
+214400 & \mlea{} & Find the blue chair next to the red toolbox and stop in fr & relation & wrong target & bar stools across the lounge & 45.3 & 4.58 \\
+\addlinespace[2pt]
+214705 & \mdet{} & Find the blue chair next to the red toolbox and stop in fr & relation & connection failure & (did not start) & 15.9 &  \\
+\addlinespace[2pt]
+214739 & \mdet{} & Find the blue chair next to the red toolbox and stop in fr & relation & success & target chair (under its seat; toolbox behind) & 20.0 & 2.51 \\
+\addlinespace[2pt]
+221055 & \mpro{} & go find the grey trash can & name & wrong target & blue chair over the red toolbox & 79.1 & 11.81 \\
+\addlinespace[2pt]
+221454 & \mlea{} & go find the grey trash can & name & blocked & column & 5.5 & 0.85 \\
+\addlinespace[2pt]
+221625 & \mdet{} & go find the grey trash can & name & blocked & wall & 6.0 & 0.7 \\
+\addlinespace[2pt]
+221754 & \mpro{} & go find the table in the back & attribute & search failure & chair and toolbox (not the table) & 94.9 & 3.79 \\
+\addlinespace[2pt]
+222015 & \mlea{} & go find the red box & name & success & red toolbox (under a chair) & 14.5 & 2.49 \\
+\addlinespace[2pt]
+222215 & \mdet{} & go find the chair that fell over & attribute & blocked & wall (a table ahead) & 23.9 & 4.13 \\
+\addlinespace[2pt]
+222339 & \mpro{} & find the chair that fell over & attribute & blocked & couch end (upright chair and toolbox ahead) & 19.9 & 2.38 \\
+\addlinespace[2pt]
+222458 & \mdet{} & go find the red box & name & success & red toolbox (under a chair) & 14.4 & 2.48 \\
+\addlinespace[2pt]
+222839 & \mpro{} & find the bathroom door straight ahead of you & name (not a prop) & blocked & red toolbox (door about 3 m ahead) & 21.3 & 10.01 \\
+\addlinespace[2pt]
+223232 & \mdet{} & find the red box & name & success & red toolbox & 15.1 & 2.71 \\
+\addlinespace[2pt]
+223311 & \mpro{} & find the red box & name & connection failure & (did not start) & 15.8 &  \\
+\addlinespace[2pt]
+223414 & \mpro{} & find the red box & name & blocked & couch end (toolbox about 1.6 m ahead) & 16.1 & 1.89 \\
+\addlinespace[2pt]
+223504 & \mpro{} & find the red chauir & name (no such object) & search failure & vending machines & 119.0 & 7.17 \\
+\addlinespace[2pt]
+223745 & \mdet{} & go find the chair thats on the table and stop next to it & relation & wrong target & red toolbox (the chair on the table about 1 m  & 15.0 & 2.72 \\
+\addlinespace[2pt]
+223845 & \mlea{} & go find the red box & name & success & red toolbox & 16.6 & 2.98 \\
+\addlinespace[2pt]
+223955 & \mdet{} & find the chair that fell over, go and sit by it & attribute & success & fallen chair & 11.9 & 1.87 \\
+\addlinespace[2pt]
+224037 & \mlea{} & find the chair that fell over & attribute & success & fallen chair & 12.7 & 1.93 \\
+\addlinespace[2pt]
+224125 & \mpro{} & find the grey trash can & name & blocked & fallen chair (trash can about 2 m beyond) & 14.1 & 2.15 \\
+\addlinespace[2pt]
+224304 & \mdet{} & go find the chair next to the grey trash can, avoiding the & relation & software failure & (did not move) & 0.3 & 0.05 \\
+\addlinespace[2pt]
+224329 & \mdet{} & go find the chair next to the trash can & relation & wrong target & red toolbox (the chair next to the trash can i & 14.7 & 2.76 \\
+\addlinespace[2pt]
+224540 & \mlea{} & go to the chair next to the trash can & relation & blocked & fallen chair (target chair about 2.5 m beyond) & 11.3 & 2.0 \\
+\bottomrule
+\end{tabular}
+\end{table*}

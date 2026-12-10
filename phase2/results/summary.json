@@ -1,0 +1,648 @@
+{
+ "n_results": 1938,
+ "levels": {
+  "L0": {
+   "deterministic": {
+    "n": 152,
+    "success": 140,
+    "p": 0.9210526315789473,
+    "lo": 0.8670821858844551,
+    "hi": 0.9542646175364542,
+    "wrong_target": 0,
+    "search_failure": 12,
+    "error": 0,
+    "claimed_success": 138,
+    "median_t_success": 6.25,
+    "median_decisions_success": 1.0,
+    "failure_ends": {
+     "search_failure: blocked by an obstacle": 5,
+     "search_failure: approach limit": 7
+    },
+    "wrong_target_near": {}
+   },
+   "probabilistic": {
+    "n": 152,
+    "success": 144,
+    "p": 0.9473684210526315,
+    "lo": 0.8995881478288232,
+    "hi": 0.9730928308058928,
+    "wrong_target": 0,
+    "search_failure": 8,
+    "error": 0,
+    "claimed_success": 144,
+    "median_t_success": 7.375,
+    "median_decisions_success": 3.0,
+    "failure_ends": {
+     "search_failure: blocked by an obstacle": 7,
+     "search_failure: decision limit": 1
+    },
+    "wrong_target_near": {}
+   },
+   "learned": {
+    "n": 152,
+    "success": 140,
+    "p": 0.9210526315789473,
+    "lo": 0.8670821858844551,
+    "hi": 0.9542646175364542,
+    "wrong_target": 0,
+    "search_failure": 12,
+    "error": 0,
+    "claimed_success": 138,
+    "median_t_success": 6.5,
+    "median_decisions_success": 1.0,
+    "failure_ends": {
+     "search_failure: blocked by an obstacle": 5,
+     "search_failure: approach limit": 7
+    },
+    "wrong_target_near": {}
+   }
+  },
+  "L1": {
+   "deterministic": {
+    "n": 152,
+    "success": 123,
+    "p": 0.8092105263157895,
+    "lo": 0.7394281040566271,
+    "hi": 0.8637484547056034,
+    "wrong_target": 0,
+    "search_failure": 29,
+    "error": 0,
+    "claimed_success": 123,
+    "median_t_success": 20.25,
+    "median_decisions_success": 9.0,
+    "failure_ends": {
+     "search_failure: blocked by an obstacle": 5,
+     "search_failure: not found after the last scan point": 22,
+     "search_failure: approach limit": 2
+    },
+    "wrong_target_near": {}
+   },
+   "probabilistic": {
+    "n": 152,
+    "success": 113,
+    "p": 0.743421052631579,
+    "lo": 0.6685872290645806,
+    "hi": 0.8062538916631327,
+    "wrong_target": 3,
+    "search_failure": 36,
+    "error": 0,
+    "claimed_success": 105,
+    "median_t_success": 41.0,
+    "median_decisions_success": 22.0,
+    "failure_ends": {
+     "search_failure: decision limit": 32,
+     "search_failure: blocked by an obstacle": 4,
+     "wrong_target: stopped at the chair": 3
+    },
+    "wrong_target_near": {
+     "nothing within 0.65 m": 3
+    }
+   },
+   "learned": {
+    "n": 152,
+    "success": 121,
+    "p": 0.7960526315789473,
+    "lo": 0.7250729822703502,
+    "hi": 0.8524364888849766,
+    "wrong_target": 0,
+    "search_failure": 31,
+    "error": 0,
+    "claimed_success": 121,
+    "median_t_success": 8.25,
+    "median_decisions_success": 3.0,
+    "failure_ends": {
+     "search_failure: blocked by an obstacle": 7,
+     "search_failure: decision limit": 9,
+     "search_failure: approach limit": 4,
+     "search_failure: time limit": 11
+    },
+    "wrong_target_near": {}
+   }
+  },
+  "L2": {
+   "deterministic": {
+    "n": 152,
+    "success": 59,
+    "p": 0.3881578947368421,
+    "lo": 0.3143516886447191,
+    "hi": 0.46747806669660186,
+    "wrong_target": 34,
+    "search_failure": 59,
+    "error": 0,
+    "claimed_success": 21,
+    "median_t_success": 18.05,
+    "median_decisions_success": 9.0,
+    "failure_ends": {
+     "search_failure: not found after the last scan point": 36,
+     "search_failure: blocked by an obstacle": 22,
+     "wrong_target: stopped at the chair": 34,
+     "search_failure: decision limit": 1
+    },
+    "wrong_target_near": {
+     "toolbox": 34
+    }
+   },
+   "probabilistic": {
+    "n": 152,
+    "success": 57,
+    "p": 0.375,
+    "lo": 0.30200902866079593,
+    "hi": 0.4541536390736216,
+    "wrong_target": 36,
+    "search_failure": 59,
+    "error": 0,
+    "claimed_success": 18,
+    "median_t_success": 36.9,
+    "median_decisions_success": 20.0,
+    "failure_ends": {
+     "search_failure: decision limit": 41,
+     "search_failure: blocked by an obstacle": 17,
+     "wrong_target: stopped at the chair": 36,
+     "search_failure: not found": 1
+    },
+    "wrong_target_near": {
+     "toolbox": 34,
+     "distractor": 2
+    }
+   },
+   "learned": {
+    "n": 152,
+    "success": 18,
+    "p": 0.11842105263157894,
+    "lo": 0.07623319170162929,
+    "hi": 0.17942126769817152,
+    "wrong_target": 105,
+    "search_failure": 29,
+    "error": 0,
+    "claimed_success": 15,
+    "median_t_success": 7.0,
+    "median_decisions_success": 1.5,
+    "failure_ends": {
+     "search_failure: blocked by an obstacle": 22,
+     "wrong_target: stopped at the chair": 105,
+     "search_failure: decision limit": 4,
+     "search_failure: approach limit": 2,
+     "search_failure: time limit": 1
+    },
+    "wrong_target_near": {
+     "distractor": 96,
+     "toolbox": 9
+    }
+   }
+  },
+  "L3": {
+   "deterministic": {
+    "n": 190,
+    "success": 76,
+    "p": 0.4,
+    "lo": 0.33298685327539645,
+    "hi": 0.47097679539444526,
+    "wrong_target": 42,
+    "search_failure": 72,
+    "error": 0,
+    "claimed_success": 16,
+    "median_t_success": 18.25,
+    "median_decisions_success": 9.0,
+    "failure_ends": {
+     "search_failure: not found after the last scan point": 45,
+     "wrong_target: stopped at the chair": 42,
+     "search_failure: blocked by an obstacle": 22,
+     "search_failure: decision limit": 5
+    },
+    "wrong_target_near": {
+     "toolbox": 42
+    }
+   },
+   "probabilistic": {
+    "n": 190,
+    "success": 79,
+    "p": 0.41578947368421054,
+    "lo": 0.3480551598971482,
+    "hi": 0.48686159687745534,
+    "wrong_target": 34,
+    "search_failure": 77,
+    "error": 0,
+    "claimed_success": 16,
+    "median_t_success": 63.15,
+    "median_decisions_success": 40.0,
+    "failure_ends": {
+     "search_failure: decision limit": 60,
+     "wrong_target: stopped at the chair": 34,
+     "search_failure: blocked by an obstacle": 16,
+     "search_failure: not found": 1
+    },
+    "wrong_target_near": {
+     "toolbox": 31,
+     "distractor": 3
+    }
+   },
+   "learned": {
+    "n": 190,
+    "success": 21,
+    "p": 0.11052631578947368,
+    "lo": 0.07343524071279467,
+    "hi": 0.16305475936974695,
+    "wrong_target": 147,
+    "search_failure": 22,
+    "error": 0,
+    "claimed_success": 14,
+    "median_t_success": 8.0,
+    "median_decisions_success": 2.0,
+    "failure_ends": {
+     "wrong_target: stopped at the chair": 147,
+     "search_failure: blocked by an obstacle": 14,
+     "search_failure: decision limit": 2,
+     "search_failure: approach limit": 6
+    },
+    "wrong_target_near": {
+     "distractor": 144,
+     "nothing within 0.65 m": 1,
+     "toolbox": 2
+    }
+   }
+  }
+ },
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "scenes": {
+  "L0": 152,
+  "L1": 152,
+  "L2": 152,
+  "L3": 190
+ },
+ "rooms": 38,
+ "paired": {
+  "L0 learned-deterministic": {
+   "n": 152,
+   "diff": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "a_only": 0,
+   "b_only": 0
+  },
+  "L0 learned-probabilistic": {
+   "n": 152,
+   "diff": -0.02631578947368421,
+   "lo": -0.07894736842105263,
+   "hi": 0.019736842105263157,
+   "a_only": 5,
+   "b_only": 9
+  },
+  "L0 probabilistic-deterministic": {
+   "n": 152,
+   "diff": 0.02631578947368421,
+   "lo": -0.019736842105263157,
+   "hi": 0.07894736842105263,
+   "a_only": 9,
+   "b_only": 5
+  },
+  "L1 learned-deterministic": {
+   "n": 152,
+   "diff": -0.013157894736842105,
+   "lo": -0.07236842105263158,
+   "hi": 0.05921052631578947,
+   "a_only": 7,
+   "b_only": 9
+  },
+  "L1 learned-probabilistic": {
+   "n": 152,
+   "diff": 0.05263157894736842,
+   "lo": -0.019736842105263157,
+   "hi": 0.13157894736842105,
+   "a_only": 16,
+   "b_only": 8
+  },
+  "L1 probabilistic-deterministic": {
+   "n": 152,
+   "diff": -0.06578947368421052,
+   "lo": -0.125,
+   "hi": -0.013157894736842105,
+   "a_only": 3,
+   "b_only": 13
+  },
+  "L2 learned-deterministic": {
+   "n": 152,
+   "diff": -0.26973684210526316,
+   "lo": -0.3684210526315789,
+   "hi": -0.17105263157894737,
+   "a_only": 6,
+   "b_only": 47
+  },
+  "L2 learned-probabilistic": {
+   "n": 152,
+   "diff": -0.2565789473684211,
+   "lo": -0.35526315789473684,
+   "hi": -0.16447368421052633,
+   "a_only": 6,
+   "b_only": 45
+  },
+  "L2 probabilistic-deterministic": {
+   "n": 152,
+   "diff": -0.013157894736842105,
+   "lo": -0.07236842105263158,
+   "hi": 0.05263157894736842,
+   "a_only": 11,
+   "b_only": 13
+  },
+  "L3 learned-deterministic": {
+   "n": 190,
+   "diff": -0.2894736842105263,
+   "lo": -0.38960526315789473,
+   "hi": -0.18421052631578946,
+   "a_only": 8,
+   "b_only": 63
+  },
+  "L3 learned-probabilistic": {
+   "n": 190,
+   "diff": -0.30526315789473685,
+   "lo": -0.4105263157894737,
+   "hi": -0.2,
+   "a_only": 9,
+   "b_only": 67
+  },
+  "L3 probabilistic-deterministic": {
+   "n": 190,
+   "diff": 0.015789473684210527,
+   "lo": -0.05789473684210526,
+   "hi": 0.08421052631578947,
+   "a_only": 18,
+   "b_only": 15
+  }
+ },
+ "strict": {
+  "L0 deterministic": {
+   "k": 138,
+   "n": 152,
+   "p": 0.9078947368421053,
+   "lo": 0.8513378565779817,
+   "hi": 0.9443418592360244
+  },
+  "L0 probabilistic": {
+   "k": 144,
+   "n": 152,
+   "p": 0.9473684210526315,
+   "lo": 0.8995881478288232,
+   "hi": 0.9730928308058928
+  },
+  "L0 learned": {
+   "k": 138,
+   "n": 152,
+   "p": 0.9078947368421053,
+   "lo": 0.8513378565779817,
+   "hi": 0.9443418592360244
+  },
+  "L0 learned-deterministic": {
+   "n": 152,
+   "diff": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "a_only": 0,
+   "b_only": 0
+  },
+  "L0 learned-probabilistic": {
+   "n": 152,
+   "diff": -0.039473684210526314,
+   "lo": -0.09210526315789473,
+   "hi": 0.006578947368421052,
+   "a_only": 4,
+   "b_only": 10
+  },
+  "L0 probabilistic-deterministic": {
+   "n": 152,
+   "diff": 0.039473684210526314,
+   "lo": -0.006578947368421052,
+   "hi": 0.09210526315789473,
+   "a_only": 10,
+   "b_only": 4
+  },
+  "L1 deterministic": {
+   "k": 123,
+   "n": 152,
+   "p": 0.8092105263157895,
+   "lo": 0.7394281040566271,
+   "hi": 0.8637484547056034
+  },
+  "L1 probabilistic": {
+   "k": 105,
+   "n": 152,
+   "p": 0.6907894736842105,
+   "lo": 0.6133712767470852,
+   "hi": 0.7588014935530144
+  },
+  "L1 learned": {
+   "k": 121,
+   "n": 152,
+   "p": 0.7960526315789473,
+   "lo": 0.7250729822703502,
+   "hi": 0.8524364888849766
+  },
+  "L1 learned-deterministic": {
+   "n": 152,
+   "diff": -0.013157894736842105,
+   "lo": -0.07236842105263158,
+   "hi": 0.05263157894736842,
+   "a_only": 7,
+   "b_only": 9
+  },
+  "L1 learned-probabilistic": {
+   "n": 152,
+   "diff": 0.10526315789473684,
+   "lo": 0.019736842105263157,
+   "hi": 0.19736842105263158,
+   "a_only": 24,
+   "b_only": 8
+  },
+  "L1 probabilistic-deterministic": {
+   "n": 152,
+   "diff": -0.11842105263157894,
+   "lo": -0.19078947368421054,
+   "hi": -0.05263157894736842,
+   "a_only": 3,
+   "b_only": 21
+  },
+  "L2 deterministic": {
+   "k": 21,
+   "n": 152,
+   "p": 0.13815789473684212,
+   "lo": 0.09217105465530898,
+   "hi": 0.20198403615484703
+  },
+  "L2 probabilistic": {
+   "k": 18,
+   "n": 152,
+   "p": 0.11842105263157894,
+   "lo": 0.07623319170162929,
+   "hi": 0.17942126769817152
+  },
+  "L2 learned": {
+   "k": 15,
+   "n": 152,
+   "p": 0.09868421052631579,
+   "lo": 0.06071842244015636,
+   "hi": 0.15643540554928934
+  },
+  "L2 learned-deterministic": {
+   "n": 152,
+   "diff": -0.039473684210526314,
+   "lo": -0.10526315789473684,
+   "hi": 0.03289473684210526,
+   "a_only": 10,
+   "b_only": 16
+  },
+  "L2 learned-probabilistic": {
+   "n": 152,
+   "diff": -0.019736842105263157,
+   "lo": -0.07894736842105263,
+   "hi": 0.039473684210526314,
+   "a_only": 10,
+   "b_only": 13
+  },
+  "L2 probabilistic-deterministic": {
+   "n": 152,
+   "diff": -0.019736842105263157,
+   "lo": -0.07894736842105263,
+   "hi": 0.039473684210526314,
+   "a_only": 7,
+   "b_only": 10
+  },
+  "L3 deterministic": {
+   "k": 16,
+   "n": 190,
+   "p": 0.08421052631578947,
+   "lo": 0.05249743885061464,
+   "hi": 0.1324040477239906
+  },
+  "L3 probabilistic": {
+   "k": 16,
+   "n": 190,
+   "p": 0.08421052631578947,
+   "lo": 0.05249743885061464,
+   "hi": 0.1324040477239906
+  },
+  "L3 learned": {
+   "k": 14,
+   "n": 190,
+   "p": 0.07368421052631578,
+   "lo": 0.044396136767663366,
+   "hi": 0.11986994440376732
+  },
+  "L3 learned-deterministic": {
+   "n": 190,
+   "diff": -0.010526315789473684,
+   "lo": -0.06315789473684211,
+   "hi": 0.042105263157894736,
+   "a_only": 11,
+   "b_only": 13
+  },
+  "L3 learned-probabilistic": {
+   "n": 190,
+   "diff": -0.010526315789473684,
+   "lo": -0.06315789473684211,
+   "hi": 0.03684210526315789,
+   "a_only": 14,
+   "b_only": 16
+  },
+  "L3 probabilistic-deterministic": {
+   "n": 190,
+   "diff": 0.0,
+   "lo": -0.04736842105263158,
+   "hi": 0.04736842105263158,
+   "a_only": 12,
+   "b_only": 12
+  }
+ },
+ "qwen_roles": {
+  "L2": {
+   "target": [
+    34,
+    32
+   ],
+   "distractor": [
+    142,
+    116
+   ]
+  },
+  "L3": {
+   "target": [
+    19,
+    19
+   ],
+   "distractor": [
+    218,
+    172
+   ]
+  }
+ },
+ "tracked": {
+  "L2 deterministic": {
+   "no approach": 37,
+   "toolbox": 109,
+   "target": 4,
+   "distractor": 2
+  },
+  "L2 probabilistic": {
+   "no approach": 96,
+   "toolbox": 53,
+   "target": 3
+  },
+  "L2 learned": {
+   "distractor": 113,
+   "target": 31,
+   "no approach": 5,
+   "toolbox": 3
+  },
+  "L3 deterministic": {
+   "no approach": 39,
+   "toolbox": 142,
+   "target": 8,
+   "distractor": 1
+  },
+  "L3 probabilistic": {
+   "no approach": 131,
+   "toolbox": 58,
+   "distractor": 1
+  },
+  "L3 learned": {
+   "distractor": 171,
+   "target": 17,
+   "no approach": 2
+  }
+ },
+ "pred_inside": 0,
+ "pred_total": 12,
+ "learned": {
+  "L0": [
+   0,
+   0,
+   4,
+   0,
+   152
+  ],
+  "L1": [
+   0,
+   0,
+   796,
+   10190,
+   152
+  ],
+  "L2": [
+   176,
+   148,
+   390,
+   947,
+   152
+  ],
+  "L3": [
+   237,
+   191,
+   84,
+   68,
+   190
+  ]
+ }
+}

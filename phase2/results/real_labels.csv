@@ -1,0 +1,26 @@
+run_folder,instruction_kind,outcome,stopped_near,notes
+20261210T213712Z_L2_t1_probabilistic,relation,success,target chair (under its seat; toolbox behind),pinned at belief mass 0.92 from the start; approach ended blocked by the target chair itself; not a strict success
+20261210T214400Z_L2_t1_learned,relation,wrong target,bar stools across the lounge,Qwen3-VL-2B said yes for the target then lost it; a second yes on a far object; walked about 3.5 m the wrong way
+20261210T214705Z_L2_t1_deterministic,relation,connection failure,(did not start),WebRTC data channel timed out (the previous session still held the dog's one slot); rerun 30 s later
+20261210T214739Z_L2_t1_deterministic,relation,success,target chair (under its seat; toolbox behind),steered on the toolbox box for the full phrase and stopped under the target chair; not a strict success
+20261210T221055Z_L1_t1_probabilistic,name,wrong target,blue chair over the red toolbox,first --map run (89 s map; back 0.25 m from the start); then 'stopped at the chair' at a chair and toolbox; the grey trash can was not in the last frame
+20261210T221454Z_L1_t1_learned,name,blocked,column,blocked by a column after 0.85 m; the trash can is in the last frame about 3 m away
+20261210T221625Z_L1_t1_deterministic,name,blocked,wall,blocked by a wall after 0.70 m; the trash can is in the last frame about 2.4 m away
+20261210T221754Z_L1_t2_probabilistic,attribute,search failure,chair and toolbox (not the table),decision limit (60) after 95 s; 3.8 m walked
+20261210T222015Z_L1_t2_learned,name,success,red toolbox (under a chair),stopped by the LiDAR clearance stop facing the toolbox; not a strict success
+20261210T222215Z_L1_t2_deterministic,attribute,blocked,wall (a table ahead),blocked by a wall after 4.1 m; no fallen chair in the last frame
+20261210T222339Z_L1_t3_probabilistic,attribute,blocked,couch end (upright chair and toolbox ahead),'blocked: obstacle before the pin'; the pin was on an upright chair
+20261210T222458Z_L1_t3_deterministic,name,success,red toolbox (under a chair),stopped facing the toolbox; not a strict success
+20261210T222839Z_L1_t4_probabilistic,name (not a prop),blocked,red toolbox (door about 3 m ahead),second --map run (89 s map; back 0.37 m from the start); 'bathroom door' is not one of the props
+20261210T223232Z_L1_t4_deterministic,name,success,red toolbox,strict success (the method stopped at the toolbox itself)
+20261210T223311Z_L1_t5_probabilistic,name,connection failure,(did not start),WebRTC data channel timed out; rerun as t6
+20261210T223414Z_L1_t6_probabilistic,name,blocked,couch end (toolbox about 1.6 m ahead),'blocked: obstacle before the pin'
+20261210T223504Z_L1_t7_probabilistic,name (no such object),search failure,vending machines,instruction 'find the red chauir': no red chair in the area; decision limit after 119 s
+20261210T223745Z_L1_t5_deterministic,relation,wrong target,red toolbox (the chair on the table about 1 m beyond),'stopped at the chair' at the toolbox in front of the table that holds the chair
+20261210T223845Z_L1_t3_learned,name,success,red toolbox,strict success
+20261210T223955Z_L2_t2_deterministic,attribute,success,fallen chair,blocked by the fallen chair itself (0.22 m LiDAR clearance); not a strict success; instruction has no relation (folder says L2 because of 'by it')
+20261210T224037Z_L1_t4_learned,attribute,success,fallen chair,blocked by the fallen chair itself; not a strict success
+20261210T224125Z_L1_t8_probabilistic,name,blocked,fallen chair (trash can about 2 m beyond),'blocked: obstacle before the pin'
+20261210T224304Z_L2_t3_deterministic,relation,software failure,(did not move),the object phrase was longer than OWLv2's 16-token text limit; the first detection raised an error and the run stopped at 0.3 s
+20261210T224329Z_L2_t4_deterministic,relation,wrong target,red toolbox (the chair next to the trash can is far left),'stopped at the chair' at the toolbox
+20261210T224540Z_L2_t2_learned,relation,blocked,fallen chair (target chair about 2.5 m beyond),blocked by the fallen chair

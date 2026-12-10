@@ -1,0 +1,20 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Simulation, secondary analysis: success [95\% CI] with the 60-decision limit and without it (240~s only), seed-0 L1 and L3 scenes. Source: \texttt{tables/nodec.md}.}
+\label{tab:nodec}
+\begin{tabular}{llrlllr}
+\toprule
+\textbf{level} & \textbf{method} & \textbf{scenes} & \textbf{60 decisions} & \textbf{no limit} & \textbf{difference} & \textbf{time-limit ends} \\
+\midrule
+L1 & \mdet{} & 38 & 0.79 {[}0.64, 0.89{]} & 0.79 {[}0.64, 0.89{]} & +0.000 {[}+0.000, +0.000{]} & 0 \\
+L1 & \mpro{} & 38 & 0.79 {[}0.64, 0.89{]} & 0.84 {[}0.70, 0.93{]} & +0.053 {[}+0.000, +0.132{]} & 0 \\
+L1 & \mlea{} & 38 & 0.84 {[}0.70, 0.93{]} & 0.82 {[}0.67, 0.91{]} & -0.026 {[}-0.079, +0.000{]} & 5 \\
+\addlinespace[2pt]
+L3 & \mdet{} & 38 & 0.39 {[}0.26, 0.55{]} & 0.39 {[}0.26, 0.55{]} & +0.000 {[}+0.000, +0.000{]} & 1 \\
+L3 & \mpro{} & 38 & 0.37 {[}0.23, 0.53{]} & 0.47 {[}0.32, 0.63{]} & +0.105 {[}+0.026, +0.211{]} & 0 \\
+L3 & \mlea{} & 38 & 0.11 {[}0.04, 0.24{]} & 0.08 {[}0.03, 0.21{]} & -0.026 {[}-0.079, +0.000{]} & 1 \\
+\bottomrule
+\end{tabular}
+\end{table*}
